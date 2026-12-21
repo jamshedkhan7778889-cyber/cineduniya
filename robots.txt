@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard.html
+Disallow: /auth.html
+Disallow: /profile.html
+Disallow: /partner.html
+
+Sitemap: https://cineduniya.netlify.app/sitemap.xml

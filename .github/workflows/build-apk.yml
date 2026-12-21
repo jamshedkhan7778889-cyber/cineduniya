@@ -4,7 +4,9 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "index.html"
+      - "*.html"
+      - "assets/**"
+      - "supabase/**"
       - "manifest.webmanifest"
       - "sw.js"
       - "icon-192.png"
@@ -42,7 +44,7 @@ jobs:
       - name: Prepare web app
         run: |
           mkdir -p www
-          cp index.html www/
+          cp ./*.html www/
           for f in manifest.webmanifest sw.js icon-192.png icon-512.png icon.svg apple-touch-icon.png; do
             if [ -f "$f" ]; then cp "$f" www/; fi
           done

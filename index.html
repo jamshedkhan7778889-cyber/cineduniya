@@ -607,6 +607,7 @@ footer{border-color:#7ce3c426!important;color:#829da3!important}
  </div><p style="color:#aaa08d;font-size:12px;margin:10px 0 0">Category results depend on the movie information available in the catalogue. Listings do not mean the film is licensed to play here.</p>
 </section>
 <section id="catalog" class="grid" aria-live="polite"></section>
+<p id="databaseMovieStatus" role="status" aria-live="polite" style="margin:0 clamp(16px,3vw,48px) 24px;color:#aeb5c5;font-size:13px">Loading approved CineDuniya titles…</p>
 
 
 <section class="trending-section" id="earn">
@@ -668,6 +669,7 @@ footer{border-color:#7ce3c426!important;color:#829da3!important}
  </section>
 </dialog>
 <dialog id="episodesDialog" class="episode-dialog"><div class="playerhead"><strong>CineDuniya · <span id="episodesTitle">Anime episodes</span></strong><button id="closeEpisodes">Close ✕</button></div><div id="episodeSummary" class="episode-summary"></div><div id="seasonTabs" class="season-tabs"></div><div id="episodePager" class="episode-toolbar"></div><div id="episodeList" class="episode-list"><div class="episode-loading">Loading episode guide…</div></div><div class="hint">Episode data from Jikan/MyAnimeList. Episodes are not hosted here; use legal-watch options for official sources.</div></dialog><footer>© CineDuniya · Big Buck Bunny © 2008 Blender Foundation, licensed under CC BY 3.0. See https://creativecommons.org/licenses/by/3.0/ . Other videos must be public-domain, licensed or officially embeddable. Availability may vary by country.</footer>
+<script src="/assets/js/supabase-config.js"></script>
 <script>
 const items=[
 {title:'Steamboat Willie',type:'Movie',year:'1928',audioLanguage:'Silent',note:'Public domain in the United States · verify local status · source: Wikimedia Commons',url:'https://upload.wikimedia.org/wikipedia/commons/5/5f/Steamboat_Willie_%281928%29_by_Walt_Disney.webm'},
@@ -1523,6 +1525,51 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
 }else{
  document.documentElement.dataset.cineduniyaSw='unsupported';
 }
+
+ 
+// Load only titles that the Owner has explicitly approved and published in Supabase.
+async function loadApprovedDatabaseMovies(){
+ const status=document.getElementById('databaseMovieStatus');
+ const projectUrl=window.CINEDUNIYA_SUPABASE_URL;
+ const publishableKey=window.CINEDUNIYA_SUPABASE_ANON_KEY;
+ if(!projectUrl||!publishableKey){if(status)status.textContent='Online movie catalogue is not configured.';return;}
+ try{
+  const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+  const db=createClient(projectUrl,publishableKey);
+  const {data,error}=await db.from('movies')
+   .select('id,title,description,category,language,release_year,poster_url,playback_url,rights_status,published,created_at')
+   .eq('published',true).eq('rights_status','approved')
+   .order('created_at',{ascending:false}).limit(100);
+  if(error)throw error;
+  const existing=new Set(items.map(x=>String(x.title||'').trim().toLowerCase()));
+  let added=0;
+  (data||[]).forEach(row=>{
+   const title=String(row.title||'').trim(),key=title.toLowerCase();
+   if(!title||existing.has(key))return;
+   const category=String(row.category||'movie').toLowerCase();
+   items.push({
+    title,
+    type:category==='anime'?'Anime':category==='series'?'TV':'Movie',
+    year:row.release_year?String(row.release_year):'',
+    audioLanguage:row.language||'Unknown',
+    note:row.description||'CineDuniya title approved by the Owner',
+    poster:row.poster_url||'',
+    url:row.playback_url||'',
+    databaseId:row.id,
+    region:'CineDuniya'
+   });
+   existing.add(key);added++;
+  });
+  if(added)render();
+  if(status)status.textContent=added
+   ?'✓ '+added+' approved title(s) loaded from CineDuniya.'
+   :(data&&data.length?'Approved titles are already in the catalogue.':'No approved public titles yet. Owner-approved movies will appear here automatically.');
+ }catch(error){
+  console.warn('CineDuniya database catalogue could not load',error);
+  if(status)status.textContent='Online catalogue is temporarily unavailable. Existing movie listings are still available.';
+ }
+}
+loadApprovedDatabaseMovies();
 
 
 </script>

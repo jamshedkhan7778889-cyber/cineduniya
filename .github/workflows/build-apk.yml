@@ -68,12 +68,33 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          # Maven Central may temporarily return HTTP 429; retry cleanly before failing.
+          for attempt in 1 2 3; do
+            if ./gradlew --no-daemon assembleDebug; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "Android debug build failed after 3 attempts."
+              exit 1
+            fi
+            echo "Gradle dependency server is busy; retrying in $((attempt * 30)) seconds..."
+            sleep $((attempt * 30))
+          done
 
       - name: Build release Android App Bundle
         run: |
           cd android
-          ./gradlew bundleRelease
+          for attempt in 1 2 3; do
+            if ./gradlew --no-daemon bundleRelease; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "Android release bundle build failed after 3 attempts."
+              exit 1
+            fi
+            echo "Gradle dependency server is busy; retrying in $((attempt * 30)) seconds..."
+            sleep $((attempt * 30))
+          done
 
       - name: Upload APK and AAB
         uses: actions/upload-artifact@v4

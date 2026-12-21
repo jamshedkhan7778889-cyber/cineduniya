@@ -110,9 +110,13 @@ for delete to authenticated
 using (public.current_role() = 'owner');
 
 drop policy if exists "Public can submit partner enquiries" on public.partner_requests;
-create policy "Public can submit partner enquiries" on public.partner_requests
-for insert to anon, authenticated
-with check (status = 'pending');
+drop policy if exists "Signed-in users can submit their own partner enquiry" on public.partner_requests;
+create policy "Signed-in users can submit their own partner enquiry" on public.partner_requests
+for insert to authenticated
+with check (
+  status = 'pending'
+  and lower(applicant_email) = lower(coalesce(auth.jwt()->>'email',''))
+);
 
 drop policy if exists "Owner can manage partner enquiries" on public.partner_requests;
 create policy "Owner can manage partner enquiries" on public.partner_requests

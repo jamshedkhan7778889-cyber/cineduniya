@@ -2322,7 +2322,8 @@ html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!import
  if(view==='movies'){
   document.querySelectorAll('main > *').forEach(el=>{
    if(el.id==='catalog'||el.id==='databaseMovieStatus'||el.id==='genreBrowse'||el.id==='archive500'||el.id==='archive500Grid')return;
-   if(el.matches('.sectionhead, .filters') && (el.id==='heading'||el.querySelector('#heading')))return;
+   if(el.matches('.filters'))return;
+   if(el.matches('.sectionhead') && (el.id==='heading'||el.querySelector('#heading')))return;
    el.hidden=true;
   });
   const h=document.getElementById('heading');if(h)h.textContent='All Movies & Shows';

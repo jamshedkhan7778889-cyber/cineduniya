@@ -515,6 +515,51 @@ main,.hero-ott,.trending-section,.world-note,#catalog,#archive500,#archive500Gri
   .cineduniya-extra-links{margin-left:10px!important;margin-right:10px!important;padding:16px!important}
 }
 </style>
+
+<style id="cineduniya-fullscreen-mobile-fit">
+/* Final viewport fit: prevent clipped/half-width content on phones and APK WebView. */
+html{width:100%!important;max-width:100%!important;overflow-x:clip!important}
+body{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:clip!important;margin:0!important}
+body *{min-width:0}
+img,video,iframe,canvas,svg{max-width:100%;height:auto}
+header,.topbar,main,footer,section,article,dialog{max-width:100%}
+.topbar{width:100%!important;min-height:0!important}
+main{width:100%!important}
+.hero-ott{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}
+.trending-section,.world-note,#archive500{max-width:100%!important}
+#catalog,.grid,#archive500Grid{width:100%!important;max-width:100%!important}
+#catalog .grid,#archive500Grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.card,.trend-card,.archive500-card{max-width:100%!important;min-width:0!important}
+@media(max-width:700px){
+ .topbar{display:grid!important;width:100%!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"brand actions" "search search" "nav nav"!important;gap:8px!important;padding:9px 10px!important}
+ .cd-wordmark{grid-area:brand!important;max-width:100%!important}
+ .top-actions{grid-area:actions!important;max-width:100%!important;flex-wrap:nowrap!important;gap:4px!important}
+ .top-actions .account-link{display:none!important}
+ .top-actions select{width:54px!important;max-width:54px!important;padding:6px 3px!important}
+ .profile{width:29px!important;height:29px!important;flex:0 0 29px!important}
+ #installApp{max-width:90px!important;white-space:normal!important;font-size:9px!important;padding:5px 6px!important}
+ .topsearch{grid-area:search!important;width:100%!important;max-width:100%!important;min-width:0!important}
+ .topsearch input{width:100%!important;min-width:0!important}
+ .mainnav{grid-area:nav!important;width:100%!important;max-width:100%!important;display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;justify-content:flex-start!important}
+ .mainnav button{flex:0 0 auto!important;padding:8px 10px!important;font-size:11px!important}
+ .hero-ott{min-height:280px!important;width:100%!important;margin:0 0 18px!important;border-radius:0 0 14px 14px!important}
+ .hero-copy{width:100%!important;max-width:100%!important;padding:22px 16px!important}
+ .hero-copy h1{font-size:clamp(29px,8vw,40px)!important;letter-spacing:-1px!important;overflow-wrap:anywhere}
+ .hero-copy p{font-size:13px!important}
+ .trending-section{padding-left:10px!important;padding-right:10px!important;margin:14px 0 22px!important}
+ .trend-card{flex:0 0 105px!important}
+ .trend-poster{width:100%!important;height:auto!important;aspect-ratio:2/3!important}
+ main>.sectionhead,main>.filters,main>#catalog{margin-left:10px!important;margin-right:10px!important}
+ #catalog .grid,#archive500Grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #catalog .card .meta,#archive500Grid .meta{padding:6px!important}
+ #catalog .card .meta strong,#archive500Grid .meta strong{font-size:10px!important;line-height:1.25!important}
+ #catalog .card .card-actions,#archive500Grid .card-actions{display:flex!important;flex-wrap:wrap!important;gap:4px!important;padding:4px!important}
+ #catalog .card .card-actions button,#archive500Grid .card-actions button{font-size:9px!important;min-width:0!important;flex:1 1 40%!important;padding:5px 3px!important}
+ .world-note{margin-left:10px!important;margin-right:10px!important;padding:14px!important}
+ .cineduniya-extra-links{margin-left:10px!important;margin-right:10px!important;max-width:calc(100% - 20px)!important}
+}
+</style>
+
 </head>
 <body>
 <header class="topbar moviebox-topbar"><a class="cd-wordmark" href="/" aria-label="CineDuniya home"><span class="cd-wordmark-icon">CD</span><span class="cd-wordmark-copy">CINE<span>DUNIYA</span><small>WORLD CINEMA, CURATED</small></span></a><div class="topsearch moviebox-search"><span>⌕</span><input id="search" placeholder="Search movies, TV shows, anime..." aria-label="Search movies and TV shows"><button id="searchGo" type="button">Search</button></div><div class="top-actions"><select id="languageSelect" aria-label="Language"><option value="en">EN</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select><span class="profile">J</span><button class="download-app" id="installApp" type="button">⬇ Install App</button><a href="/auth.html" class="account-link" style="display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:10px 13px;border:1px solid #d8b56a77;border-radius:9px;color:#f4d58d;text-decoration:none;font-weight:800;font-size:13px">Owner / Partner Login</a></div><nav class="mainnav moviebox-nav"><button class="active" data-filter="All">Trending</button><button data-filter="Movie">Movie</button><button data-filter="TV">TV</button><button data-filter="Cricket">Cricket</button><button data-filter="Anime">Anime</button><button data-filter="Watchlist">My List</button><button type="button" id="channelNav">YouTube</button></nav></header>

@@ -24,11 +24,27 @@ const ready=url&&key&&!url.includes('YOUR-PROJECT')&&!key.includes('YOUR-SUPABAS
 if(!ready){status.textContent='Applications are not live yet. The Owner must finish Supabase setup first.';form.querySelector('button').disabled=true;}
 else{
  const db=createClient(url,key);
- form.addEventListener('submit',async e=>{
-  e.preventDefault();status.textContent='Submitting…';
-  const {error}=await db.from('partner_requests').insert({applicant_name:document.getElementById('name').value.trim(),applicant_email:document.getElementById('email').value.trim(),company:document.getElementById('company').value.trim()||null,proposal:document.getElementById('proposal').value.trim(),status:'pending'});
-  status.textContent=error?'Could not submit: '+error.message:'Application received. Create a CineDuniya account with the same email; the Owner will review your application.';
-  if(!error)form.reset();
- });
+ const {data:{user},error:authError}=await db.auth.getUser();
+ if(authError||!user){
+  status.textContent='Partner application के लिए पहले अपने CineDuniya account में Login करें। फिर उसी verified email से आवेदन करें।';
+  form.querySelector('button').disabled=true;
+ }else{
+  const emailField=document.getElementById('email');
+  emailField.value=user.email||'';
+  emailField.readOnly=true;
+  status.textContent='Signed in as '+(user.email||'your account')+'. Submit your application below.';
+  form.addEventListener('submit',async e=>{
+   e.preventDefault();
+   if(!user.email||emailField.value.trim().toLowerCase()!==user.email.toLowerCase()){
+    status.textContent='Application email must match your signed-in account.';return;
+   }
+   status.textContent='Submitting…';
+   const {error}=await db.from('partner_requests').insert({applicant_name:document.getElementById('name').value.trim(),applicant_email:user.email,company:document.getElementById('company').value.trim()||null,proposal:document.getElementById('proposal').value.trim(),status:'pending'});
+   status.textContent=error?'Could not submit: '+error.message:'Application received. The Owner will review your application.';
+   if(!error)form.reset();
+   emailField.value=user.email||'';
+   emailField.readOnly=true;
+  });
+ }
 }
 </script></body></html>

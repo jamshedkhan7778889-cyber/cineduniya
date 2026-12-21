@@ -10,6 +10,25 @@ small{color:#aaa4bc}.hidden{display:none}.status{white-space:pre-wrap;color:#f4d
 </style></head><body><main>
 <h1>CineDuniya Dashboard</h1><p id="who">Checking account…</p>
 <section class="panel"><h2>Account</h2><button id="logout">Sign out</button><div id="status" class="status"></div></section>
+<section class="panel hidden" id="earningsPanel">
+<h2>💰 CineDuniya Earnings Center</h2>
+<p><b>Ad monetization status:</b> <span style="color:#f4d58e">Not connected — no ad revenue is being recorded yet.</span></p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
+ <div style="background:#0d0d19;border:1px solid #39334d;border-radius:12px;padding:14px"><small>Ad network</small><h3>Not connected</h3><small>Connect only after approval</small></div>
+ <div style="background:#0d0d19;border:1px solid #39334d;border-radius:12px;padding:14px"><small>Estimated earnings</small><h3>—</h3><small>No verified data source yet</small></div>
+ <div style="background:#0d0d19;border:1px solid #39334d;border-radius:12px;padding:14px"><small>Ad clicks / impressions</small><h3>—</h3><small>Will appear only after integration</small></div>
+</div>
+<h3>Start earning checklist</h3>
+<ol style="color:#c4bfd2;line-height:1.8">
+ <li>Publish useful, original movie reviews, guides and discovery pages.</li>
+ <li>Complete the real contact details, privacy policy and terms of use.</li>
+ <li>Use only public-domain, owned or licensed video content.</li>
+ <li>Apply to an ad network using the site operator's eligible adult account; wait for approval.</li>
+ <li>After approval, add the official ad code and verify real reporting before showing earnings here.</li>
+</ol>
+<p><a href="https://www.google.com/adsense/start/" target="_blank" rel="noopener" style="color:#f4d58e">Open official Google AdSense application ↗</a></p>
+<p><small>Important: this panel does not generate money by itself. No fake views, clicks, earnings or ad placements are counted. Never click your own ads or ask others to click them.</small></p>
+</section>
 <section class="panel hidden" id="ownerPanel"><h2>Owner controls</h2><p>Owner-only area. Review pending titles and approve rights only after verifying ownership or written streaming permission.</p><div id="pending"></div></section>
 
 <section class="panel hidden" id="partnerRequestsPanel"><h2>Partner applications</h2><p>Review applications. Accepting grants Partner access only when the applicant has registered with the same email.</p><div id="partnerRequests">Loading applications…</div></section>
@@ -42,7 +61,7 @@ else{
   if(error){$('who').textContent='Could not load profile: '+error.message;}
   else{
    const role=profile.role;$('who').textContent=(profile.display_name||session.user.email)+' — '+role.toUpperCase();
-   if(role==='owner'){$('ownerPanel').classList.remove('hidden');$('partnerRequestsPanel').classList.remove('hidden');}
+   if(role==='owner'){$('ownerPanel').classList.remove('hidden');$('partnerRequestsPanel').classList.remove('hidden');$('earningsPanel').classList.remove('hidden');}
    if(role==='partner'||role==='owner'){$('partnerPanel').classList.remove('hidden');}
    await loadMovies(db,role);
    if(role==='owner') await loadPartnerRequests(db);

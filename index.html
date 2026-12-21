@@ -2277,5 +2277,13 @@ loadApprovedDatabaseMovies();
  <small style="display:block;margin-top:14px">Only watch or submit content that is public domain, owned by you, or properly licensed.</small>
 </footer>
 
+
+<style id="cineduniya-final-ui-override">
+/* Final override after all page styles: keep one Login button and no download UI. */
+.top-actions .account-link{display:inline-flex!important;visibility:visible!important}
+#installApp,#playerDownload,[data-download],[data-dock="downloads"]{display:none!important;visibility:hidden!important}
+@media(max-width:700px){.top-actions .account-link{display:inline-flex!important;font-size:12px!important;padding:8px 10px!important}}
+</style>
+
 </body>
 </html>

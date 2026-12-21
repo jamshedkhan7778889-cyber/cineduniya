@@ -631,9 +631,66 @@ main{width:100%!important}
 }
 </style>
 
+
+<style id="cineduniya-header-layout-fix">
+/* Keep brand/actions, search, and primary navigation in distinct rows. */
+.moviebox-topbar{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) auto!important;
+ grid-template-areas:"brand actions" "search search" "nav nav"!important;
+ align-items:center!important;
+ gap:12px 18px!important;
+ width:100%!important;
+ padding:14px clamp(14px,3vw,42px)!important;
+}
+.moviebox-topbar>.cd-wordmark{grid-area:brand!important;justify-self:start;min-width:0}
+.moviebox-topbar>.top-actions{grid-area:actions!important;justify-self:end;min-width:0;flex-wrap:nowrap}
+.moviebox-topbar>.moviebox-search{
+ grid-area:search!important;justify-self:center!important;
+ width:min(100%,680px)!important;max-width:680px!important;min-width:0!important;
+ height:46px!important;border-radius:12px!important;
+}
+.moviebox-topbar>.moviebox-search input{width:100%!important;min-width:0!important}
+.moviebox-topbar>.moviebox-nav{
+ grid-area:nav!important;display:flex!important;align-items:center!important;
+ justify-content:center!important;gap:clamp(8px,2vw,24px)!important;
+ width:100%!important;min-width:0!important;flex-wrap:nowrap!important;
+ overflow-x:auto!important;overflow-y:hidden!important;
+ border-top:1px solid #d8b56a28;padding:10px 2px 2px!important;
+}
+.moviebox-nav a,.moviebox-nav button{
+ flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;
+ justify-content:center!important;min-height:38px!important;
+ padding:9px 16px!important;border:1px solid transparent!important;
+ border-radius:9px!important;background:transparent!important;
+ color:#d7cfbf!important;text-decoration:none!important;
+ font:700 13px/1.2 Inter,system-ui,Arial!important;white-space:nowrap!important;
+}
+.moviebox-nav a:hover,.moviebox-nav button:hover,
+.moviebox-nav a.active,.moviebox-nav button.active{
+ color:#f4d58d!important;background:#d8b56a18!important;
+ border-color:#d8b56a55!important;
+}
+@media(max-width:700px){
+ .moviebox-topbar{gap:9px!important;padding:10px 12px!important}
+ .moviebox-topbar>.top-actions{gap:5px!important}
+ .moviebox-topbar>.top-actions .account-link{display:none!important}
+ .moviebox-topbar>.top-actions select{width:48px!important;max-width:48px!important;padding:6px 2px!important}
+ .moviebox-topbar>.top-actions .profile{display:none!important}
+ .moviebox-topbar>#installApp{max-width:82px!important;padding:6px 7px!important;font-size:10px!important}
+ .moviebox-topbar>.moviebox-search{height:44px!important}
+ .moviebox-topbar>.moviebox-nav{justify-content:flex-start!important;gap:7px!important}
+ .moviebox-nav a,.moviebox-nav button{padding:8px 11px!important;font-size:12px!important;min-height:35px!important}
+}
+@media(max-width:380px){
+ .moviebox-topbar>.cd-wordmark{transform:scale(.92);transform-origin:left center}
+ .moviebox-topbar>#installApp{max-width:70px!important;font-size:9px!important}
+}
+</style>
+
 </head>
 <body>
-<header class="topbar moviebox-topbar"><a class="cd-wordmark" href="/" aria-label="CineDuniya home"><span class="cd-wordmark-icon">CD</span><span class="cd-wordmark-copy">CINE<span>DUNIYA</span><small>WORLD CINEMA, CURATED</small></span></a><div class="topsearch moviebox-search"><span>⌕</span><input id="search" placeholder="Search movies, TV shows, anime..." aria-label="Search movies and TV shows"><button id="searchGo" type="button">Search</button></div><div class="top-actions"><select id="languageSelect" aria-label="Language"><option value="en">EN</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select><span class="profile">J</span><button class="download-app" id="installApp" type="button">⬇ Install App</button><a href="/auth.html" class="account-link" style="display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:10px 13px;border:1px solid #d8b56a77;border-radius:9px;color:#f4d58d;text-decoration:none;font-weight:800;font-size:13px">Login</a></div><nav class="mainnav moviebox-nav"><a class="page-link active" href="/">Home</a><a class="page-link" href="/movies.html">Movies</a><a class="page-link" href="/downloads.html">Downloads</a><button data-filter="TV">TV</button><button data-filter="Cricket">Cricket</button><button data-filter="Anime">Anime</button><button data-filter="Watchlist">My List</button><button type="button" id="channelNav">YouTube</button></nav></header>
+<header class="topbar moviebox-topbar"><a class="cd-wordmark" href="/" aria-label="CineDuniya home"><span class="cd-wordmark-icon">CD</span><span class="cd-wordmark-copy">CINE<span>DUNIYA</span><small>WORLD CINEMA, CURATED</small></span></a><div class="topsearch moviebox-search"><span>⌕</span><input id="search" placeholder="Search movies, TV shows, anime..." aria-label="Search movies and TV shows"><button id="searchGo" type="button">Search</button></div><div class="top-actions"><select id="languageSelect" aria-label="Language"><option value="en">EN</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select><span class="profile">J</span><button class="download-app" id="installApp" type="button">⬇ Install App</button><a href="/auth.html" class="account-link" style="display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:10px 13px;border:1px solid #d8b56a77;border-radius:9px;color:#f4d58d;text-decoration:none;font-weight:800;font-size:13px">Login</a></div><nav class="mainnav moviebox-nav" aria-label="Main navigation"><a class="page-link active" href="/" aria-current="page">Home</a><a class="page-link" href="/movies.html">Movies</a><button type="button" data-filter="TV">TV</button><a class="page-link" href="/downloads.html">Downloads</a><button type="button" data-filter="Cricket">Cricket</button><button type="button" data-filter="Anime">Anime</button><button type="button" data-filter="Watchlist">My List</button><button type="button" id="channelNav">YouTube</button></nav></header>
 <section id="installGuide" hidden role="region" aria-label="Install CineDuniya instructions" style="margin:14px clamp(14px,3vw,48px);padding:18px 20px;border:1px solid #d8b56a88;border-radius:16px;background:linear-gradient(120deg,#1b170e,#11120f);color:#f7f2e8;box-shadow:0 12px 35px #0008">
  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
   <div><div style="font-size:11px;letter-spacing:3px;color:#e3c47e;font-weight:900">CINEDUNIYA APP</div><h2 style="margin:5px 0;font-size:22px;color:#f4d58d">Install CineDuniya</h2></div>

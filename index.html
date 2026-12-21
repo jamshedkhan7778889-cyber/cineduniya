@@ -2279,10 +2279,27 @@ loadApprovedDatabaseMovies();
 
 
 <style id="cineduniya-final-ui-override">
-/* Final override after all page styles: keep one Login button and no download UI. */
-.top-actions .account-link{display:inline-flex!important;visibility:visible!important}
+/* Stable phone layout in portrait and landscape: same single Login entry point. */
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+.top-actions .account-link{display:inline-flex!important;visibility:visible!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important}
 #installApp,#playerDownload,[data-download],[data-dock="downloads"]{display:none!important;visibility:hidden!important}
-@media(max-width:700px){.top-actions .account-link{display:inline-flex!important;font-size:12px!important;padding:8px 10px!important}}
+@media(max-width:700px){
+ .topbar{display:grid!important;width:100%!important;max-width:100%!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"brand actions" "search search" "nav nav"!important;gap:8px!important;padding:8px 10px!important}
+ .top-actions{grid-area:actions!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:nowrap!important;gap:4px!important;min-width:0!important}
+ .top-actions .account-link{display:inline-flex!important;font-size:11px!important;padding:7px 8px!important;max-width:100%!important}
+ .top-actions select{width:48px!important;max-width:48px!important;padding:6px 2px!important}
+ .profile{width:28px!important;height:28px!important;flex:0 0 28px!important}
+ .topsearch{grid-area:search!important;width:100%!important;max-width:100%!important;min-width:0!important}
+ .mainnav{grid-area:nav!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:auto!important;flex-wrap:nowrap!important}
+}
+@media(max-width:700px) and (orientation:landscape){
+ .topbar{gap:5px!important;padding:5px 9px!important}
+ .top-actions .account-link{font-size:10px!important;padding:5px 7px!important}
+ .top-actions select{width:43px!important;max-width:43px!important}
+ .profile{width:25px!important;height:25px!important;flex-basis:25px!important}
+ .topsearch{height:34px!important}
+ .mainnav button{padding:5px 8px!important;font-size:11px!important}
+}
 </style>
 
 </body>

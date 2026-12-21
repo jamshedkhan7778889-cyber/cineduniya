@@ -56,4 +56,4 @@ To remove Partner access, change `partner` back to `user`. Never share your Owne
 - Do not share passwords, OTPs, recovery codes or secret keys in chat.
 
 ## Current status
-The Supabase project URL is present in the browser config, but its publishable/anon key is still a placeholder. The SQL schema and partner application workflow are committed as source files; the database migration must be run in Supabase, then the publishable key must be configured and the site redeployed. The existing live site does not update until a deployment is completed.
+The Supabase project URL and browser-safe publishable key are present in the repository config. The SQL schema and partner application workflow are committed as source files. Run the latest complete `schema.sql` in the Supabase SQL Editor to apply the current policies, including the signed-in email match for Partner applications. GitHub commits do not prove that Netlify has deployed; confirm the latest Netlify deploy before treating the live site as updated.

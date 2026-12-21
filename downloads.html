@@ -1,4 +1,62 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090914"><title>Downloads — CineDuniya</title><style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#30204b 0,transparent 38%),#090914;color:#fff;font:15px/1.5 system-ui,Arial}header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px clamp(16px,4vw,54px);background:#090914ed;border-bottom:1px solid #29243b}.brand{font-size:22px;font-weight:900;color:#fff;text-decoration:none}.brand span{color:#9b5cff}nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:#ddd;text-decoration:none;padding:9px 13px;border-radius:20px}nav a.active,nav a:hover{background:#ffffff20;color:#fff}main{max-width:900px;margin:8vh auto;padding:24px}.panel{padding:clamp(24px,5vw,48px);border:1px solid #51416a;border-radius:22px;background:#151527;text-align:center}.icon{font-size:48px}.muted{color:#aaa8bf}a.link{color:#d7b8ff}
-</style></head><body><header><a class="brand" href="/">CINE<span>DUNIYA</span></a><nav><a href="/">Home</a><a href="/movies.html">Movies</a><a class="active" href="/downloads.html">Downloads</a><a href="/auth.html">Login</a></nav></header><main><section class="panel"><div class="icon">⬇️</div><h1>Your Downloads</h1><p class="muted">This is your separate Downloads page.</p><h2>No downloads saved yet</h2><p class="muted">When you save an authorised file to your device, it will appear in your device or browser Downloads folder. CineDuniya does not provide downloads for movies unless the source permits it.</p><p><a class="link" href="/movies.html">Browse Movies</a></p></section></main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Find movies that are legally available to download from public-domain and authorized film archives.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://cineduniya.netlify.app/downloads.html">
+<title>Legal Movie Downloads — CineDuniya</title>
+<style>
+:root{color-scheme:dark;--gold:#e4c47e;--muted:#bdb5a5}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 70% -10%,#6e54201f 0,transparent 42%),#080808;color:#f7f2e8;font:15px/1.6 system-ui,Arial}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px clamp(14px,4vw,48px);background:#090909ed;border-bottom:1px solid #d8b56a36}
+.brand{font-size:21px;font-weight:950;letter-spacing:2px;color:#fff;text-decoration:none}.brand span{color:var(--gold)}
+nav{display:flex;gap:7px;flex-wrap:wrap}nav a{color:#ddd;text-decoration:none;padding:8px 11px;border-radius:8px}nav a:hover,nav a.active{background:#d8b56a20;color:var(--gold)}
+main{max-width:1100px;margin:30px auto;padding:0 16px 50px}
+.hero,.panel{border:1px solid #d8b56a3b;border-radius:18px;background:linear-gradient(120deg,#17140e,#0e0d0b);padding:clamp(20px,4vw,36px);margin-bottom:20px}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:3px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:10px 0}h2{font-size:21px;margin-top:0}
+p{color:#c9c1b2}.notice{border-left:3px solid var(--gold);padding:10px 14px;background:#d8b56a0d;border-radius:0 9px 9px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.source{border:1px solid #ffffff20;background:#11110f;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.source h3{margin:0;color:#f4d58d}.source p{margin:0;flex:1;font-size:14px}
+.source a,.btn{display:inline-block;text-align:center;text-decoration:none;background:linear-gradient(120deg,#f3d58e,#b8893f);color:#171008;font-weight:850;border-radius:8px;padding:10px 13px}
+.source a.secondary{background:#1b1913;color:#f4d58d;border:1px solid #d8b56a55}
+input{width:100%;max-width:520px;padding:12px 14px;border-radius:9px;border:1px solid #d8b56a55;background:#111;color:#fff;font:inherit;margin:8px 0 16px}
+.small{font-size:12px;color:#9d9587}footer{text-align:center;color:#918879;border-top:1px solid #d8b56a22;padding:22px}
+@media(max-width:560px){header{align-items:flex-start}nav{width:100%}nav a{padding:8px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">CINE<span>DUNIYA</span></a><nav><a href="/">Home</a><a href="/movies.html">Movies</a><a class="active" href="/downloads.html">Downloads</a><a href="/auth.html">Login</a></nav></header>
+<main>
+<section class="hero">
+<div class="eyebrow">CINEDUNIYA • DOWNLOAD LIBRARY</div>
+<h1>Find Movies You Can Legally Download</h1>
+<p>Explore public-domain and openly licensed films from established archives. Choose a film on the source website, check its rights and download options, then download it directly from that source.</p>
+<p class="notice"><strong>Important:</strong> A film being old or appearing in an archive does not automatically mean it is free to download. Check the rights statement on each individual film page and follow the rules in your country.</p>
+</section>
+<section class="panel">
+<h2>Trusted film archives</h2>
+<p>These links open film collections and search pages. CineDuniya does not re-host copyrighted movies or bypass paid services.</p>
+<div class="grid" id="sources">
+<article class="source"><h3>Internet Archive</h3><p>Search films and inspect each item's usage rights, download formats and creator notes before downloading.</p><a href="https://archive.org/search?query=mediatype%3Amovies%20AND%20licenseurl%3A%22http%3A%2F%2Fcreativecommons.org%2Fpublicdomain%2Fmark%2F1.0%2F%22" target="_blank" rel="noopener">Search public-domain films</a></article>
+<article class="source"><h3>Wikimedia Commons</h3><p>Browse film files with individual licensing information. Confirm the file page's rights and attribution requirements.</p><a href="https://commons.wikimedia.org/wiki/Category:Films_in_the_public_domain" target="_blank" rel="noopener">Browse public-domain films</a></article>
+<article class="source"><h3>Library of Congress</h3><p>Explore historical films and read the rights and access notes provided by the Library for each item.</p><a href="https://www.loc.gov/film-and-videos/" target="_blank" rel="noopener">Explore film collections</a></article>
+<article class="source"><h3>National Film Board of Canada</h3><p>Watch films through the official collection. Download availability and reuse rights depend on the individual title.</p><a href="https://www.nfb.ca/" target="_blank" rel="noopener">Visit official collection</a></article>
+</div>
+</section>
+<section class="panel">
+<h2>Before you download</h2>
+<ul>
+<li>Open the original film page and check its copyright or licence statement.</li>
+<li>Use the source website's own Download option only when it is provided.</li>
+<li>Follow attribution, non-commercial or other licence conditions where applicable.</li>
+<li>Do not upload a copy to CineDuniya unless you own it or have written permission.</li>
+</ul>
+<p class="small">CineDuniya is an independent discovery website. Archive links are provided for research and convenience; each archive controls its own files, terms and availability.</p>
+</section>
+</main>
+<footer>Founder &amp; Owner: <strong style="color:#e4c47e">Jamshed Khan</strong> · <a href="/about.html" style="color:#e4c47e">About</a> · <a href="/privacy.html" style="color:#e4c47e">Privacy</a> · <a href="/contact.html" style="color:#e4c47e">Contact</a></footer>
+</body></html>

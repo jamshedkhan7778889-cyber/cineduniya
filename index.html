@@ -564,7 +564,6 @@ main{width:100%!important}
 <style id="cineduniya-final-login-no-download-ui">
 /* One simple account entry point; hide every visible download control. */
 .top-actions .account-link{display:inline-flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important}
-#installApp,
 #playerDownload,
 [data-download],
 [data-dock="downloads"]{display:none!important}
@@ -2306,6 +2305,7 @@ html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!import
 <style id="cineduniya-page-navigation">
 .page-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#e8e1d9;border-radius:24px;padding:10px 13px;font-size:14px;font-weight:750;white-space:nowrap}
 .page-link:hover,.page-link.active{background:#ffffff20;color:#fff}
+#installApp:not([hidden]){display:inline-flex!important;align-items:center!important;gap:7px!important}
 #installApp[hidden]{display:none!important}
 @media(max-width:620px){.page-link{padding:9px 10px;font-size:12px}}
 </style>

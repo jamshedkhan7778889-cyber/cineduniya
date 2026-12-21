@@ -477,6 +477,44 @@ footer{border-color:#7ce3c426!important;color:#829da3!important}
 @media(max-width:900px){.topbar{grid-template-columns:1fr auto;grid-template-areas:"brand actions" "search search" "nav nav";gap:10px!important}.topsearch{max-width:none!important}.mainnav{overflow-x:auto}.cd-wordmark-copy{font-size:15px}}
 @media(max-width:560px){.cd-wordmark-icon{width:36px;height:36px}.cd-wordmark-copy small{font-size:7px}.top-actions .account-link{font-size:11px!important;padding:8px!important}.hero-ott{min-height:350px!important;margin:10px 10px 25px!important;border-radius:18px!important}.hero-copy{padding:28px 22px!important}.hero-copy h1{font-size:43px!important}}
 </style>
+
+<style id="cineduniya-mobile-layout-fix">
+/* Mobile: keep the page viewport straight; only the navigation rail may scroll. */
+html,body{width:100%;max-width:100%;overflow-x:hidden!important}
+body{min-width:0!important}
+*,*::before,*::after{box-sizing:border-box}
+img,video,iframe{max-width:100%}
+.topbar,.topbar *{min-width:0}
+.topbar{width:100%;max-width:100%;grid-template-columns:minmax(0,1fr) auto!important}
+.topsearch{width:100%;min-width:0!important;max-width:100%!important}
+.topsearch input{width:100%;min-width:0!important}
+.top-actions{min-width:0;max-width:100%;flex-wrap:wrap;justify-content:flex-end}
+.mainnav{width:100%;max-width:100%;min-width:0;overflow-x:auto!important;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:none}
+.mainnav::-webkit-scrollbar{display:none}
+main,.hero-ott,.trending-section,.world-note,#catalog,#archive500,#archive500Grid,.grid{min-width:0;max-width:100%}
+.trend-poster,.trend-card,.card,.poster{min-width:0}
+.cineduniya-extra-links{overflow-wrap:anywhere}
+@media(max-width:620px){
+  .topbar{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"brand actions" "search search" "nav nav"!important;gap:9px!important;padding:10px 12px!important}
+  .cd-wordmark{min-width:0!important;max-width:100%;gap:7px}
+  .cd-wordmark-copy{font-size:14px!important;letter-spacing:1.2px!important}
+  .cd-wordmark-copy small{font-size:6px!important;letter-spacing:1.2px!important}
+  .cd-wordmark-icon{width:34px!important;height:34px!important;flex:0 0 34px}
+  .top-actions{display:flex;align-items:center;gap:5px!important}
+  .top-actions .account-link{display:none!important}
+  .top-actions select{max-width:68px!important;width:68px;padding:8px 4px!important}
+  .profile{width:32px;height:32px;flex:0 0 32px}
+  .topsearch{height:40px;padding:0 10px!important}
+  .topsearch button{padding:7px 10px!important;white-space:nowrap}
+  .mainnav{grid-area:nav!important;display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important}
+  .mainnav button{flex:0 0 auto!important}
+  .hero-ott{width:calc(100% - 20px)!important;max-width:calc(100% - 20px)!important}
+  .hero-copy{min-width:0;max-width:100%}
+  .trending-section{padding-left:12px!important;padding-right:12px!important}
+  #catalog .grid,#archive500Grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .cineduniya-extra-links{margin-left:10px!important;margin-right:10px!important;padding:16px!important}
+}
+</style>
 </head>
 <body>
 <header class="topbar moviebox-topbar"><a class="cd-wordmark" href="/" aria-label="CineDuniya home"><span class="cd-wordmark-icon">CD</span><span class="cd-wordmark-copy">CINE<span>DUNIYA</span><small>WORLD CINEMA, CURATED</small></span></a><div class="topsearch moviebox-search"><span>⌕</span><input id="search" placeholder="Search movies, TV shows, anime..." aria-label="Search movies and TV shows"><button id="searchGo" type="button">Search</button></div><div class="top-actions"><select id="languageSelect" aria-label="Language"><option value="en">EN</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select><span class="profile">J</span><button class="download-app" id="installApp" type="button">⬇ Install App</button><a href="/auth.html" class="account-link" style="display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:10px 13px;border:1px solid #d8b56a77;border-radius:9px;color:#f4d58d;text-decoration:none;font-weight:800;font-size:13px">Owner / Partner Login</a></div><nav class="mainnav moviebox-nav"><button class="active" data-filter="All">Trending</button><button data-filter="Movie">Movie</button><button data-filter="TV">TV</button><button data-filter="Cricket">Cricket</button><button data-filter="Anime">Anime</button><button data-filter="Watchlist">My List</button><button type="button" id="channelNav">YouTube</button></nav></header>

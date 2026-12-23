@@ -10,7 +10,7 @@ window.cdReady=!!u&&!!k;window.cd=window.cdReady?createClient(u,k):null;
 window.cdEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 window.cdCard=m=>'<a class="movie" href="/movie-details.html?id='+encodeURIComponent(m.id)+'">'+(m.poster_url?'<img src="'+window.cdEsc(m.poster_url)+'" alt="">':'<div class="poster">🎬</div>')+'<div><b>'+window.cdEsc(m.title)+'</b><br><small>'+window.cdEsc(m.category)+' · '+window.cdEsc(m.release_year||'')+'</small></div></a>';
 </script></head><body>
-<header><a class="brand" href="/">Cine<span>Duniya</span></a><nav><a href="/">Home</a><a href="/categories.html">Categories</a><a href="/search.html">Search</a><a href="/profile.html">Profile</a><a href="/partner.html">Partner</a></nav></header>
+<header><a class="brand" href="/">Cine<span>Duniya</span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/movies.html">Movies</a><a href="/tv.html">TV</a><a href="/downloads.html">Downloads</a><a href="/my.html">My</a><a href="/auth.html">Login</a></nav></header>
 <main><p><a href="/">← Back home</a></p><div id="content" class="panel">Loading movie…</div><p id="status" class="status"></p></main><footer>Only licensed, public-domain or rights-cleared content is available.</footer>
 <script type="module">
 const id=new URLSearchParams(location.search).get('id'),host=document.getElementById('content');

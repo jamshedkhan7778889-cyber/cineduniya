@@ -2526,5 +2526,45 @@ dialog#player.cinema-player[open] .cinema-recommend{overflow-wrap:anywhere}
  dialog#player.cinema-player[open]>.cinema-recommend{padding:14px!important}
 }
 </style>
+<style id="cineduniya-player-timer-banner-fix-20261223">
+/* Keep the native video timeline and elapsed-time controls inside the video frame. */
+dialog#player.cinema-player[open]{
+  display:flex!important;flex-direction:column!important;
+  overflow:hidden!important;overscroll-behavior:contain!important;
+}
+dialog#player.cinema-player[open]>.playerhead{flex:0 0 58px!important}
+dialog#player.cinema-player[open]>.screen{
+  position:relative!important;display:block!important;flex:0 0 auto!important;
+  width:100%!important;height:auto!important;aspect-ratio:16/9!important;
+  min-height:0!important;max-height:none!important;overflow:hidden!important;
+  background:#000!important;
+}
+dialog#player.cinema-player[open]>.screen video{
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;max-width:100%!important;
+  max-height:100%!important;object-fit:contain!important;margin:0!important;
+}
+dialog#player.cinema-player[open]>.cinema-details,
+dialog#player.cinema-player[open]>.cinema-recommend{
+  flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+}
+@media(max-width:760px){
+ dialog#player.cinema-player[open]>.screen{width:100vw!important;aspect-ratio:16/9!important}
+ dialog#player.cinema-player[open]>.screen video{inset:0!important}
+}
+/* Rich, reliable banner artwork even when remote poster services are unavailable. */
+#heroBanner{isolation:isolate;background-color:#101b22!important}
+#heroBanner:before{z-index:0!important;background:
+ linear-gradient(90deg,#07111bf5 0%,#07111bdc 35%,#07111b70 72%,#07111b20 100%),
+ linear-gradient(0deg,#07111b 0%,transparent 55%),
+ radial-gradient(ellipse at 78% 28%,#d5ae6545 0,transparent 34%),
+ repeating-linear-gradient(125deg,transparent 0 110px,#ffffff08 112px 114px,transparent 116px 220px)!important}
+#heroBanner:after{z-index:0!important;opacity:.72!important;mix-blend-mode:screen!important;
+ background-image:radial-gradient(ellipse at 82% 38%,#e2bd7a44 0,transparent 34%),
+ radial-gradient(ellipse at 70% 72%,#4d9c9b33 0,transparent 38%)!important}
+#heroBanner .hero-copy{z-index:2!important}
+#heroBanner .hero-controls{z-index:3!important}
+</style>
 </body>
 </html>

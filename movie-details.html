@@ -17,6 +17,6 @@ const id=new URLSearchParams(location.search).get('id'),host=document.getElement
 if(!window.cdReady){host.textContent='CineDuniya backend is not configured.';}
 else if(!id){host.textContent='Movie ID missing. Open a title from the catalogue.';}
 else{const{data:m,error}=await cd.from('movies').select('id,title,description,category,language,release_year,poster_url,playback_url').eq('id',id).eq('published',true).eq('rights_status','approved').maybeSingle();
-if(error||!m){host.textContent='This title is unavailable or has not been approved.';}
+if(error||!m||!m.playback_url||!m.playback_url.trim()){host.textContent='This title is unavailable or does not have a working playback link.';}
 else{host.innerHTML='<div style="display:grid;grid-template-columns:minmax(150px,260px) 1fr;gap:22px;align-items:start">'+(m.poster_url?'<img style="width:100%;border-radius:12px" src="'+cdEsc(m.poster_url)+'" alt="">':'<div class="poster">🎬</div>')+'<div><h1>'+cdEsc(m.title)+'</h1><p>'+cdEsc(m.category)+' · '+cdEsc(m.language||'Language not listed')+' · '+cdEsc(m.release_year||'Year not listed')+'</p><p>'+cdEsc(m.description||'No description provided yet.')+'</p><a class="btn" href="/watch.html?id='+encodeURIComponent(m.id)+'">Watch options</a></div></div>';}}
 </script></body></html>

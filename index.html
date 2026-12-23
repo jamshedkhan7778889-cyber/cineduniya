@@ -693,7 +693,7 @@ main{width:100%!important}
  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
  #cineduniya-mobile-bottom-nav{
   position:fixed;left:0;right:0;bottom:0;z-index:9999;
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
   gap:2px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));
   background:rgba(17,18,22,.97);backdrop-filter:blur(14px);
   border-top:1px solid #d8b56a55;box-shadow:0 -8px 24px #0007;
@@ -711,7 +711,7 @@ main{width:100%!important}
 
 </head>
 <body>
-<header class="topbar moviebox-topbar"><a class="cd-wordmark" href="/" aria-label="CineDuniya home"><span class="cd-wordmark-icon">CD</span><span class="cd-wordmark-copy">CINE<span>DUNIYA</span><small>WORLD CINEMA, CURATED</small></span></a><div class="topsearch moviebox-search"><span>⌕</span><input id="search" placeholder="Search movies, TV shows, anime..." aria-label="Search movies and TV shows"><button id="searchGo" type="button">Search</button></div><div class="top-actions"><select id="languageSelect" aria-label="Language"><option value="en">EN</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select><span class="profile">J</span><button class="download-app" id="installApp" type="button">⬇ Install App</button><a href="/auth.html" class="account-link" style="display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:10px 13px;border:1px solid #d8b56a77;border-radius:9px;color:#f4d58d;text-decoration:none;font-weight:800;font-size:13px">Login</a></div><nav class="mainnav moviebox-nav" aria-label="Main navigation"><a class="page-link active" href="/" aria-current="page">Home</a><a class="page-link" href="/movies.html">Movies</a><button type="button" data-filter="TV">TV</button><a class="page-link" href="/downloads.html">Downloads</a><button type="button" data-filter="Cricket">Cricket</button><button type="button" data-filter="Anime">Anime</button><button type="button" data-filter="Watchlist">My List</button><button type="button" id="channelNav">YouTube</button></nav></header>
+<header class="topbar moviebox-topbar"><a class="cd-wordmark" href="/" aria-label="CineDuniya home"><span class="cd-wordmark-icon">CD</span><span class="cd-wordmark-copy">CINE<span>DUNIYA</span><small>WORLD CINEMA, CURATED</small></span></a><div class="topsearch moviebox-search"><span>⌕</span><input id="search" placeholder="Search movies, TV shows, anime..." aria-label="Search movies and TV shows"><button id="searchGo" type="button">Search</button></div><div class="top-actions"><select id="languageSelect" aria-label="Language"><option value="en">EN</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select><span class="profile">J</span><button class="download-app" id="installApp" type="button">⬇ Install App</button><a href="/auth.html" class="account-link" style="display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:10px 13px;border:1px solid #d8b56a77;border-radius:9px;color:#f4d58d;text-decoration:none;font-weight:800;font-size:13px">Login</a></div><nav class="mainnav moviebox-nav" aria-label="Main navigation"><a class="page-link active" href="/" aria-current="page">Home</a><a class="page-link" href="/movies.html">Movies</a><a class="page-link" href="/tv.html">TV</a><a class="page-link" href="/downloads.html">Downloads</a><button type="button" data-filter="Cricket">Cricket</button><button type="button" data-filter="Anime">Anime</button><a class="page-link" href="/my.html">My</a><button type="button" id="channelNav">YouTube</button></nav></header>
 <section id="installGuide" hidden role="region" aria-label="Install CineDuniya instructions" style="margin:14px clamp(14px,3vw,48px);padding:18px 20px;border:1px solid #d8b56a88;border-radius:16px;background:linear-gradient(120deg,#1b170e,#11120f);color:#f7f2e8;box-shadow:0 12px 35px #0008">
  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
   <div><div style="font-size:11px;letter-spacing:3px;color:#e3c47e;font-weight:900">CINEDUNIYA APP</div><h2 style="margin:5px 0;font-size:22px;color:#f4d58d">Install CineDuniya</h2></div>
@@ -2476,8 +2476,9 @@ html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!import
 <nav id="cineduniya-mobile-bottom-nav" aria-label="Mobile navigation">
  <a href="/" aria-label="Home"><span>⌂</span><span>Home</span></a>
  <a href="/movies.html" aria-label="Movies"><span>🎬</span><span>Movies</span></a>
- <a href="#tv" aria-label="TV Shows"><span>📺</span><span>TV</span></a>
+ <a href="/tv.html" aria-label="TV Shows"><span>📺</span><span>TV</span></a>
  <a href="/downloads.html" aria-label="Downloads"><span>⬇</span><span>Downloads</span></a>
+ <a href="/my.html" aria-label="My"><span>👤</span><span>My</span></a>
 </nav>
 </body>
 </html>

@@ -33,7 +33,7 @@ input,select{width:100%;min-width:0;background:#171629;border:1px solid #49415f;
 <body>
 <header><a class="brand" href="/">Cine<span>Duniya</span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/movies.html" aria-current="page">Movies</a><a href="/tv.html">TV</a><a href="/downloads.html">Downloads</a><a href="/my.html">My</a><a href="/auth.html">Login</a></nav></header>
 <main>
-<section class="intro"><h1>Movies & Anime</h1><p class="muted">Discover titles published and approved for CineDuniya. Select a title to view its details and available viewing options.</p></section>
+<section class="intro"><h1>Movies & Anime</h1><p class="muted">Only approved titles with an official playback link are shown here.</p></section>
 <section aria-label="Movie filters">
 <div class="controls"><input id="search" type="search" placeholder="Search titles..." aria-label="Search titles"><select id="category" aria-label="Filter by category"><option value="all">All categories</option><option value="movie">Movies</option><option value="anime">Anime</option><option value="documentary">Documentary</option><option value="short film">Short films</option></select><select id="sort" aria-label="Sort titles"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A to Z</option></select></div>
 <div id="status" class="status" role="status" aria-live="polite">Loading approved titles...</div>
@@ -63,9 +63,9 @@ try{
  if(!url||!key)throw new Error('Catalogue backend is not configured.');
  const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
  const db=createClient(url,key);
- const {data,error}=await db.from('movies').select('id,title,description,category,release_year,poster_url,created_at').eq('published',true).eq('rights_status','approved').order('created_at',{ascending:false}).limit(500);
+ const {data,error}=await db.from('movies').select('id,title,description,category,release_year,poster_url,playback_url,created_at').eq('published',true).eq('rights_status','approved').order('created_at',{ascending:false}).limit(500);
  if(error)throw error;
- titles=(data||[]).filter(m=>!['series','tv'].includes(String(m.category||'').toLowerCase()));
+ titles=(data||[]).filter(m=>!['series','tv'].includes(String(m.category||'').toLowerCase())&&typeof m.playback_url==='string'&&m.playback_url.trim()!=='');
  if(!titles.length){status.textContent='No approved movies are published yet. Approved titles will appear here.';grid.innerHTML='<div class="empty">The movie catalogue is waiting for approved titles.</div>';}
  else render();
 }catch(e){status.textContent='Could not load the movie catalogue: '+e.message;grid.innerHTML='<div class="empty">Please try again later.</div>';}

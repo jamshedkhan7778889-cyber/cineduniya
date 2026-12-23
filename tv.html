@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090914"><meta name="description" content="Watch approved TV shows and series on CineDuniya."><title>TV Shows | CineDuniya</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#080914;color:#f7f4ff;font:15px/1.6 system-ui,Arial;padding-bottom:80px}header{position:sticky;top:0;background:#111222ee;backdrop-filter:blur(12px);padding:14px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #343047;z-index:3;gap:12px;flex-wrap:wrap}.brand{font-size:22px;font-weight:900;color:#fff;text-decoration:none}.brand span{color:#a879ff}nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;padding:8px 13px;border:1px solid #49415f;border-radius:22px;background:#1a1930}main{max-width:1100px;margin:28px auto;padding:0 18px}h1{font-size:clamp(28px,5vw,44px);line-height:1.1}.muted{color:#bdb8ce}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:15px}.movie{background:#17172a;border:1px solid #343047;border-radius:14px;overflow:hidden;color:white;text-decoration:none}.movie img,.poster{width:100%;aspect-ratio:2/3;object-fit:cover;background:#26233b;display:grid;place-items:center}.movie div{padding:11px}.panel{background:#151527;border:1px solid #343047;border-radius:16px;padding:18px;margin:14px 0}#cineduniya-mobile-bottom-nav{display:none}@media(max-width:700px){#cineduniya-mobile-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:99;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:8px 4px calc(8px + env(safe-area-inset-bottom));background:#11121af5;border-top:1px solid #d8b56a55}#cineduniya-mobile-bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:3px;color:#c8c5d1;text-decoration:none;font-size:11px;font-weight:700}#cineduniya-mobile-bottom-nav a span:first-child{font-size:19px}}
+</style><script src="/assets/js/supabase-config.js"></script></head><body>
+<header><a class="brand" href="/">Cine<span>Duniya</span></a><nav><a href="/">Home</a><a href="/movies.html">Movies</a><a href="/tv.html" aria-current="page">TV</a><a href="/downloads.html">Downloads</a><a href="/my.html">My</a><a href="/auth.html">Login</a></nav></header>
+<main><h1>TV Shows & Series</h1><p class="muted">Only owner-approved titles marked as Series are shown here.</p><section class="panel"><div id="status" class="muted">Loading approved series…</div></section><section id="series" class="grid"></section></main>
+<nav id="cineduniya-mobile-bottom-nav" aria-label="Mobile navigation"><a href="/"><span>⌂</span><span>Home</span></a><a href="/movies.html"><span>🎬</span><span>Movies</span></a><a href="/tv.html"><span>📺</span><span>TV</span></a><a href="/downloads.html"><span>⬇</span><span>Downloads</span></a><a href="/my.html"><span>👤</span><span>My</span></a></nav>
+<script type="module">
+const status=document.getElementById('status'),grid=document.getElementById('series');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+try{
+ const url=window.CINEDUNIYA_SUPABASE_URL,key=window.CINEDUNIYA_SUPABASE_ANON_KEY;
+ if(!url||!key)throw new Error('Catalogue backend is not configured.');
+ const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+ const db=createClient(url,key);
+ const {data,error}=await db.from('movies').select('id,title,category,release_year,poster_url').eq('published',true).eq('rights_status','approved').ilike('category','series').order('created_at',{ascending:false}).limit(100);
+ if(error)throw error;
+ if(!data?.length){status.textContent='No approved TV series are published yet. When the owner approves a title with category “series”, it will appear here.';}
+ else{status.textContent=data.length+' approved series found.';grid.innerHTML=data.map(m=>'<a class="movie" href="/movie-details.html?id='+encodeURIComponent(m.id)+'">'+(m.poster_url?'<img src="'+esc(m.poster_url)+'" alt="">':'<div class="poster">📺</div>')+'<div><b>'+esc(m.title)+'</b><br><small>'+esc(m.release_year||'TV Series')+'</small></div></a>').join('');}
+}catch(e){status.textContent='TV catalogue could not load: '+e.message;}
+</script></body></html>

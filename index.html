@@ -1777,7 +1777,7 @@ async function loadApprovedDatabaseMovies(){
   let added=0;
   (data||[]).forEach(row=>{
    const title=String(row.title||'').trim(),key=title.toLowerCase();
-   if(!title||existing.has(key))return;
+   if(!title||!row.playback_url||!String(row.playback_url).trim()||existing.has(key))return;
    const category=String(row.category||'movie').toLowerCase();
    items.push({
     title,

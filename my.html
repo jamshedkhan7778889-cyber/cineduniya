@@ -9,8 +9,8 @@ window.cdReady=!!u&&!!k;window.cd=window.cdReady?createClient(u,k):null;
 window.cdEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 window.cdCard=m=>'<a class="movie" href="/movie-details.html?id='+encodeURIComponent(m.id)+'">'+(m.poster_url?'<img src="'+window.cdEsc(m.poster_url)+'" alt="">':'<div class="poster">🎬</div>')+'<div><b>'+window.cdEsc(m.title)+'</b><br><small>'+window.cdEsc(m.category)+' · '+window.cdEsc(m.release_year||'')+'</small></div></a>';
 </script></head><body>
-<header><a class="brand" href="/">Cine<span>Duniya</span></a><nav><a href="/">Home</a><a href="/categories.html">Categories</a><a href="/search.html">Search</a><a href="/my.html" aria-current="page">My</a><a href="/partner.html">Partner</a></nav></header>
-<main><h1>My</h1><section class="panel"><div id="profile">Checking sign-in…</div><button id="signout" hidden>Sign out</button><p><a href="/auth.html">Login / Create account</a> · <a href="/dashboard.html">Dashboard</a></p></section><h2>My Watchlist</h2><div id="saved" class="grid"></div><p class="muted">Your watchlist is stored on this device only. Clearing browser data may remove it.</p></main>
+<header><a class="brand" href="/">Cine<span>Duniya</span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/movies.html">Movies</a><a href="/tv.html">TV</a><a href="/downloads.html">Downloads</a><a href="/my.html" aria-current="page">My</a></nav></header>
+<main><h1>My</h1><section class="panel"><div id="profile">Checking sign-in…</div><button id="signout" hidden>Sign out</button><p><a href="/auth.html">Login</a></p></section><h2>My Watchlist</h2><div id="saved" class="grid"></div><p class="muted">Your watchlist is stored on this device only. Clearing browser data may remove it.</p></main>
 <script type="module">
 const info=document.getElementById('profile'),btn=document.getElementById('signout'),saved=document.getElementById('saved');
 const ids=JSON.parse(localStorage.getItem('cineduniya-watchlist')||'[]');

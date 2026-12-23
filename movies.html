@@ -56,7 +56,7 @@ function render(){
  if(sort.value==='title')list.sort((a,b)=>String(a.title||'').localeCompare(String(b.title||'')));
  else list.sort((a,b)=>sort.value==='oldest'?new Date(a.created_at)-new Date(b.created_at):new Date(b.created_at)-new Date(a.created_at));
  status.textContent=list.length+' approved title'+(list.length===1?'':'s')+' shown.';
- grid.innerHTML=list.length?list.map(m=>'<a class="movie" href="/movie-details.html?id='+encodeURIComponent(m.id)+'">'+(m.poster_url?'<img class="poster" loading="lazy" src="'+esc(m.poster_url)+'" alt="'+esc(m.title)+' poster" onerror="this.outerHTML=\'<div class=&quot;poster fallback&quot;>🎬</div>\'">':'<div class="poster fallback">🎬</div>')+'<div class="movie-info"><span class="movie-title">'+esc(m.title)+'</span><small class="movie-meta">'+esc(m.category||'Movie')+(m.release_year?' · '+esc(m.release_year):'')+'</small></div></a>').join(''):'<div class="empty">No approved titles match this search yet.</div>';
+ grid.innerHTML=list.length?list.map(m=>'<a class="movie" href="/watch.html?id='+encodeURIComponent(m.id)+'">'+(m.poster_url?'<img class="poster" loading="lazy" src="'+esc(m.poster_url)+'" alt="'+esc(m.title)+' poster" onerror="this.outerHTML=\'<div class=&quot;poster fallback&quot;>🎬</div>\'">':'<div class="poster fallback">🎬</div>')+'<div class="movie-info"><span class="movie-title">'+esc(m.title)+'</span><small class="movie-meta">'+esc(m.category||'Movie')+(m.release_year?' · '+esc(m.release_year):'')+'</small></div></a>').join(''):'<div class="empty">No approved titles match this search yet.</div>';
 }
 try{
  const url=window.CINEDUNIYA_SUPABASE_URL,key=window.CINEDUNIYA_SUPABASE_ANON_KEY;

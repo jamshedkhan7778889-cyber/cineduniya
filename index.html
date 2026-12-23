@@ -2588,5 +2588,76 @@ dialog#player.cinema-player[open]>.cinema-recommend{
 /* Remove discovery-only sections requested by the owner. */
 #familyPicks,#latestMovies,#englishMovies,#hindiSeries{display:none!important}
 </style>
+
+<style id="cineduniya-mobile-responsive-final-fix-20261223">
+/* Final responsive pass: prevent page-width leaks and keep touch targets usable. */
+*,*::before,*::after{box-sizing:border-box}
+html{width:100%;max-width:100%;overflow-x:clip;scroll-padding-top:88px}
+body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
+img,video,iframe,canvas,svg{max-width:100%}
+button,a,input,select,textarea{max-width:100%}
+#app,.app,.page,.container,main,header,section{min-width:0}
+@media(min-width:701px) and (max-width:1100px){
+ #catalog .grid,#archive500Grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media(max-width:700px){
+ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important}
+ .topbar{min-width:0!important}
+ .mainnav{scrollbar-width:none!important}
+ .mainnav::-webkit-scrollbar,.moviebox-tabs::-webkit-scrollbar{display:none!important}
+ .mainnav button,.moviebox-nav button{flex:0 0 auto!important;min-height:38px!important}
+ .top-actions>*{min-width:0!important}
+ #heroBanner{width:calc(100% - 20px)!important;max-width:calc(100% - 20px)!important;min-height:340px!important;margin:10px auto 20px!important;overflow:hidden!important}
+ #heroBanner .hero-copy{max-width:100%!important}
+ #catalog,#archive500,.trending-section,.moviebox-tv{width:100%!important;max-width:100%!important;min-width:0!important}
+ #catalog .grid,#archive500Grid{width:100%!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+ #catalog .card,#archive500Grid .card{min-width:0!important}
+ #catalog .card .poster,#archive500Grid .poster{width:100%!important;aspect-ratio:2/3!important}
+ #catalog .card .card-actions{flex-wrap:wrap!important}
+ #catalog .card .card-actions button{min-width:0!important}
+ .moviebox-tabs{max-width:100%!important;overflow-x:auto!important;white-space:nowrap!important}
+ #cineduniyaBottomDock{max-width:100vw!important}
+ dialog#player.cinema-player[open]{
+  position:fixed!important;inset:0!important;transform:none!important;
+  width:100vw!important;max-width:100vw!important;min-width:0!important;
+  height:100dvh!important;max-height:100dvh!important;min-height:0!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  display:flex!important;flex-direction:column!important;overflow:hidden!important;
+  box-sizing:border-box!important;
+ }
+ dialog#player.cinema-player[open]>.playerhead{
+  flex:0 0 auto!important;min-height:54px!important;width:100%!important;
+  padding:8px 12px!important;gap:8px!important;
+ }
+ dialog#player.cinema-player[open]>.screen{
+  flex:0 0 auto!important;width:100%!important;max-width:100%!important;
+  aspect-ratio:16/9!important;height:auto!important;max-height:42dvh!important;
+  min-height:0!important;overflow:hidden!important;
+ }
+ dialog#player.cinema-player[open]>.screen video,
+ dialog#player.cinema-player[open]>.screen iframe{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:100%!important;max-height:100%!important;object-fit:contain!important;
+ }
+ dialog#player.cinema-player[open]>.cinema-details,
+ dialog#player.cinema-player[open]>.cinema-recommend{
+  flex:1 1 auto!important;min-height:0!important;max-width:100%!important;
+  overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+  overflow-wrap:anywhere!important;padding:12px!important;
+ }
+}
+@media(max-width:390px){
+ #catalog .grid,#archive500Grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ #heroBanner{min-height:320px!important}
+ .top-actions .account-link{font-size:10px!important;padding:6px!important}
+ dialog#player.cinema-player[open]>.screen{max-height:36dvh!important}
+}
+@media(max-width:700px) and (orientation:landscape){
+ #heroBanner{min-height:260px!important}
+ dialog#player.cinema-player[open]>.playerhead{min-height:46px!important}
+ dialog#player.cinema-player[open]>.screen{max-height:58dvh!important}
+}
+</style>
+
 </body>
 </html>

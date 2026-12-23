@@ -1,2 +1,74 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090914"><title>Movies — CineDuniya</title><meta http-equiv="refresh" content="0;url=/?view=movies#catalog"><link rel="canonical" href="https://cineduniya.netlify.app/?view=movies#catalog"></head><body style="margin:0;background:#090914;color:#fff;font:16px system-ui;padding:24px"><p>Opening CineDuniya Movies…</p><p><a style="color:#f4d58d" href="/?view=movies#catalog">Open Movies</a></p><script>location.replace('/?view=movies#catalog');</script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080914">
+<meta name="description" content="Browse approved movies and anime on CineDuniya.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://cineduniya.netlify.app/movies.html">
+<title>Movies & Anime | CineDuniya</title>
+<style>
+:root{color-scheme:dark;--bg:#080914;--panel:#17172a;--line:#343047;--muted:#bdb8ce;--accent:#a879ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#30204b 0,transparent 38%),var(--bg);color:#f7f4ff;font:15px/1.55 system-ui,Arial;padding-bottom:90px}
+header{position:sticky;top:0;z-index:5;background:#111222ee;backdrop-filter:blur(12px);padding:13px clamp(14px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.brand{font-size:22px;font-weight:950;color:#fff;text-decoration:none}.brand span{color:var(--accent)}
+nav{display:flex;gap:7px;flex-wrap:wrap}nav a{color:#eee;text-decoration:none;padding:8px 11px;border:1px solid #49415f;border-radius:22px;background:#1a1930;font-weight:650;font-size:13px}nav a[aria-current=page]{background:#5b3b89;border-color:#a879ff}
+main{max-width:1250px;margin:28px auto;padding:0 18px}.intro{padding:clamp(22px,4vw,38px);border:1px solid #51416a;border-radius:20px;background:linear-gradient(110deg,#24153e,#17162b 70%,#351b43);margin-bottom:22px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 8px}.muted{color:var(--muted)}.controls{display:grid;grid-template-columns:minmax(180px,1fr) minmax(150px,220px) minmax(140px,180px);gap:10px;margin:18px 0}
+input,select{width:100%;min-width:0;background:#171629;border:1px solid #49415f;border-radius:11px;color:#fff;padding:12px 13px;font:inherit}
+.status{color:var(--muted);padding:12px 2px;min-height:42px}.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.movie{min-width:0;overflow:hidden;background:var(--panel);border:1px solid #343047;border-radius:12px;color:#fff;text-decoration:none;transition:transform .18s,border-color .18s}.movie:hover{transform:translateY(-3px);border-color:var(--accent)}
+.poster{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;background:#26233b}.fallback{display:grid;place-items:center;color:#cbb5ef;font-size:42px;background:radial-gradient(circle at 50% 30%,#51346c,#17172a 70%)}
+.movie-info{padding:9px}.movie-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.35;font-weight:800}.movie-meta{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.empty{padding:28px;text-align:center;border:1px dashed #49415f;border-radius:14px;color:var(--muted);grid-column:1/-1}
+#cineduniya-mobile-bottom-nav{display:none}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:650px){header{gap:10px}header nav{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}header nav a{text-align:center;padding:8px 4px;font-size:12px}main{margin:18px auto;padding:0 12px}.controls{grid-template-columns:1fr 1fr}.controls input{grid-column:1/-1}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.movie{border-radius:8px}.movie-info{padding:7px}.movie-title{font-size:11px}.movie-meta{font-size:9px}
+#cineduniya-mobile-bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:99;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:8px 4px calc(8px + env(safe-area-inset-bottom));background:#11121af5;border-top:1px solid #d8b56a55}
+#cineduniya-mobile-bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:3px;color:#c8c5d1;text-decoration:none;font-size:11px;font-weight:700}#cineduniya-mobile-bottom-nav a span:first-child{font-size:19px}
+}
+</style>
+<script src="/assets/js/supabase-config.js"></script>
+</head>
+<body>
+<header><a class="brand" href="/">Cine<span>Duniya</span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/movies.html" aria-current="page">Movies</a><a href="/tv.html">TV</a><a href="/downloads.html">Downloads</a><a href="/my.html">My</a><a href="/auth.html">Login</a></nav></header>
+<main>
+<section class="intro"><h1>Movies & Anime</h1><p class="muted">Discover titles published and approved for CineDuniya. Select a title to view its details and available viewing options.</p></section>
+<section aria-label="Movie filters">
+<div class="controls"><input id="search" type="search" placeholder="Search titles..." aria-label="Search titles"><select id="category" aria-label="Filter by category"><option value="all">All categories</option><option value="movie">Movies</option><option value="anime">Anime</option><option value="documentary">Documentary</option><option value="short film">Short films</option></select><select id="sort" aria-label="Sort titles"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A to Z</option></select></div>
+<div id="status" class="status" role="status" aria-live="polite">Loading approved titles...</div>
+<div id="catalog" class="grid"></div>
+</section>
+</main>
+<nav id="cineduniya-mobile-bottom-nav" aria-label="Mobile navigation"><a href="/"><span>⌂</span><span>Home</span></a><a href="/movies.html" aria-current="page"><span>🎬</span><span>Movies</span></a><a href="/tv.html"><span>📺</span><span>TV</span></a><a href="/downloads.html"><span>⬇</span><span>Downloads</span></a><a href="/my.html"><span>👤</span><span>My</span></a></nav>
+<script type="module">
+const status=document.getElementById('status'),grid=document.getElementById('catalog'),search=document.getElementById('search'),category=document.getElementById('category'),sort=document.getElementById('sort');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let titles=[];
+function render(){
+ const term=search.value.trim().toLowerCase(),cat=category.value;
+ let list=titles.filter(m=>{
+  const c=String(m.category||'').toLowerCase();
+  if(c==='series'||c==='tv')return false;
+  if(cat!=='all'&&c!==cat)return false;
+  return !term||String(m.title||'').toLowerCase().includes(term)||String(m.description||'').toLowerCase().includes(term);
+ });
+ if(sort.value==='title')list.sort((a,b)=>String(a.title||'').localeCompare(String(b.title||'')));
+ else list.sort((a,b)=>sort.value==='oldest'?new Date(a.created_at)-new Date(b.created_at):new Date(b.created_at)-new Date(a.created_at));
+ status.textContent=list.length+' approved title'+(list.length===1?'':'s')+' shown.';
+ grid.innerHTML=list.length?list.map(m=>'<a class="movie" href="/movie-details.html?id='+encodeURIComponent(m.id)+'">'+(m.poster_url?'<img class="poster" loading="lazy" src="'+esc(m.poster_url)+'" alt="'+esc(m.title)+' poster" onerror="this.outerHTML=\'<div class=&quot;poster fallback&quot;>🎬</div>\'">':'<div class="poster fallback">🎬</div>')+'<div class="movie-info"><span class="movie-title">'+esc(m.title)+'</span><small class="movie-meta">'+esc(m.category||'Movie')+(m.release_year?' · '+esc(m.release_year):'')+'</small></div></a>').join(''):'<div class="empty">No approved titles match this search yet.</div>';
+}
+try{
+ const url=window.CINEDUNIYA_SUPABASE_URL,key=window.CINEDUNIYA_SUPABASE_ANON_KEY;
+ if(!url||!key)throw new Error('Catalogue backend is not configured.');
+ const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+ const db=createClient(url,key);
+ const {data,error}=await db.from('movies').select('id,title,description,category,release_year,poster_url,created_at').eq('published',true).eq('rights_status','approved').order('created_at',{ascending:false}).limit(500);
+ if(error)throw error;
+ titles=(data||[]).filter(m=>!['series','tv'].includes(String(m.category||'').toLowerCase()));
+ if(!titles.length){status.textContent='No approved movies are published yet. Approved titles will appear here.';grid.innerHTML='<div class="empty">The movie catalogue is waiting for approved titles.</div>';}
+ else render();
+}catch(e){status.textContent='Could not load the movie catalogue: '+e.message;grid.innerHTML='<div class="empty">Please try again later.</div>';}
+[search,category,sort].forEach(el=>el.addEventListener(el===search?'input':'change',render));
+</script>
+</body></html>

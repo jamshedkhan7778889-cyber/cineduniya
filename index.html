@@ -1736,21 +1736,26 @@ function play(x){
  document.querySelector('#qualitySelect').value='auto';
  document.querySelector('#qualityNote').textContent=playable?'Available quality depends on the authorized video stream.':'No playable video source is attached to this title.';
  if(playable){
-  const v=document.createElement('video');v.setAttribute('controls','controls');v.controls=true;v.setAttribute('playsinline','');v.playsInline=true;v.preload='metadata';v.removeAttribute('autoplay');v.setAttribute('controlsList','nodownload');v.style.cssText='display:block;position:relative;z-index:1;width:100%;height:100%;max-height:58vh;background:#000;object-fit:contain;pointer-events:auto';screen.append(v);activeVideo=v;
-  v.addEventListener('error',()=>{if(!screen.querySelector('.cinema-error')){const msg=document.createElement('div');msg.className='cinema-error';msg.textContent='Video source unavailable. Please try again later.';screen.append(msg);}},{once:true});
+  const v=document.createElement('video');v.setAttribute('controls','controls');v.controls=true;v.setAttribute('playsinline','');v.playsInline=true;v.preload='auto';v.autoplay=true;v.muted=true;v.setAttribute('controlsList','nodownload');v.style.cssText='display:block;position:relative;z-index:1;width:100%;height:100%;max-height:58vh;background:#000;object-fit:contain;pointer-events:auto';screen.append(v);activeVideo=v;
+  const loading=document.createElement('div');loading.className='cinema-loading';loading.textContent='Loading video…';loading.style.cssText='position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:#000b;color:#f4d58d;font:600 14px system-ui;pointer-events:none';screen.append(loading);
+  let loadingTimer=setTimeout(()=>{if(v.readyState<2&&!screen.querySelector('.cinema-error')){loading.textContent='Video is taking too long. Check your connection or try another title.';loading.style.pointerEvents='none';}},25000);
+  const clearLoading=()=>{clearTimeout(loadingTimer);loading.remove();};
+  ['loadedmetadata','loadeddata','canplay','playing'].forEach(name=>v.addEventListener(name,clearLoading,{once:true}));
+  v.addEventListener('error',()=>{clearTimeout(loadingTimer);loading.remove();if(!screen.querySelector('.cinema-error')){const msg=document.createElement('div');msg.className='cinema-error';msg.textContent='This video source could not be loaded. Please try another available title.';msg.style.cssText='position:absolute;inset:0;z-index:4;display:grid;place-items:center;padding:24px;text-align:center;background:#000;color:#fff';screen.append(msg);}},{once:true});
   if(hls){
-   if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=x.url;}
+   if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=x.url;v.load();v.play().catch(()=>{if(v.paused&&loading.isConnected)loading.textContent='Tap the Play button to start the stream.';});}
    else{
     loadCineDuniyaHls().then(Hls=>{
      if(!v.isConnected)return;
      if(Hls.isSupported()){
       activeHls=new Hls({enableWorker:true});
       activeHls.loadSource(x.url);activeHls.attachMedia(v);
+      activeHls.on(Hls.Events.MANIFEST_PARSED,()=>{v.play().catch(()=>{if(v.paused&&loading.isConnected)loading.textContent='Tap the Play button to start the stream.';});},{once:true});
       activeHls.on(Hls.Events.ERROR,(event,data)=>{if(data&&data.fatal){const msg=document.createElement('div');msg.className='cinema-error';msg.textContent='This stream could not be played. Check the authorized stream URL.';screen.append(msg);activeHls.destroy();activeHls=null;}});
      }else{v.src=x.url;}
     }).catch(()=>{const msg=document.createElement('div');msg.className='cinema-error';msg.textContent='Streaming player could not load. Please try again later.';screen.append(msg);});
    }
-  }else{v.src=x.url;}
+  }else{v.src=x.url;v.load();v.play().catch(()=>{if(v.paused&&loading.isConnected)loading.textContent='Tap the Play button to start the video.';});}
 
   const resumeEntry=readContinueWatching().find(entry=>entry.title===title);
   if(resumeEntry&&Number(resumeEntry.time)>8&&Number(resumeEntry.time)<Number(resumeEntry.duration)-12){v.addEventListener('loadedmetadata',()=>{try{v.currentTime=resumeEntry.time}catch(e){}},{once:true})}

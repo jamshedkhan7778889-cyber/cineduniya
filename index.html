@@ -2738,5 +2738,33 @@ button,a,input,select,textarea{max-width:100%}
 }
 </style>
 
+
+<style id="cineduniya-restore-movie-download-controls-20261225">
+/* Restore downloads for titles that have an attached direct video URL. */
+#catalog .card-actions button[data-download],
+#archive500 .archive500-actions button[data-download],
+#playerDownload{
+  display:inline-flex!important;
+  visibility:visible!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+#catalog .card-actions button[data-download],
+#archive500 .archive500-actions button[data-download]{
+  min-width:0!important;
+  cursor:pointer!important;
+}
+#playerDownload{
+  padding:9px 13px!important;
+  border:1px solid #d8b56a70!important;
+  border-radius:9px!important;
+  color:#f4d58d!important;
+  background:#191711!important;
+  text-decoration:none!important;
+  font-weight:800!important;
+}
+#playerDownload[style*="display: none"]{display:none!important}
+</style>
+
 </body>
 </html>

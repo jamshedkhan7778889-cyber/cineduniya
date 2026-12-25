@@ -1493,7 +1493,8 @@ function setHero(n){
  document.querySelector('#heroTitle').textContent=h.title;document.querySelector('#heroDesc').textContent=h.desc;
  document.querySelector('#heroDots').innerHTML=heroSlides.map((x,i)=>'<button class="'+(i===heroIndex?'active':'')+'" data-dot="'+i+'" aria-label="Slide '+(i+1)+'"></button>').join('');
  document.querySelectorAll('[data-dot]').forEach(b=>b.onclick=()=>setHero(+b.dataset.dot));
- const bg=document.querySelector('#heroBanner');const poster=h.poster;bg.style.backgroundImage=(poster?'linear-gradient(90deg,rgba(5,10,16,.97) 0%,rgba(5,10,16,.82) 38%,rgba(5,10,16,.25) 100%),url("'+poster+'")':'linear-gradient(110deg,#07111b,#153a42 58%,#263b39)');
+ const bg=document.querySelector('#heroBanner');const poster=h.poster;const slideIndex=heroIndex;bg.style.backgroundImage=(poster?'linear-gradient(90deg,rgba(5,10,16,.97) 0%,rgba(5,10,16,.82) 38%,rgba(5,10,16,.25) 100%),url("'+poster+'")':'linear-gradient(110deg,#07111b,#153a42 58%,#263b39)');
+ if(!poster&&typeof findPoster==='function'){findPoster({title:h.title,type:'Movie'}).then(src=>{if(src&&heroIndex===slideIndex&&bg.isConnected){bg.style.backgroundImage='linear-gradient(90deg,rgba(5,10,16,.97) 0%,rgba(5,10,16,.72) 42%,rgba(5,10,16,.18) 100%),url("'+src+'")';}}).catch(()=>{});}
  document.querySelector('#heroExplore').onclick=()=>{const q=h.search;search.value=q;filter='All';document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter==='All'));render();document.querySelector('#catalog').scrollIntoView({behavior:'smooth'});};
 }
 document.querySelector('#heroPrev').onclick=()=>setHero(heroIndex-1);
@@ -1857,20 +1858,7 @@ loadApprovedDatabaseMovies();
 #catalog{margin:0 clamp(16px,3vw,48px) 34px!important}
 </style>
 <script id="movies-first-layout-script">
-(function(){
- function arrangeMoviesFirst(){
-  const hero=document.getElementById('heroBanner'),heading=document.getElementById('heading'),catalog=document.getElementById('catalog'),main=document.querySelector('main');
-  if(!hero||!heading||!catalog||!main)return;
-  const headingBlock=heading.closest('.sectionhead'),filters=headingBlock&&headingBlock.nextElementSibling;
-  if(!headingBlock||!filters||!filters.classList.contains('filters'))return;
-  headingBlock.id='moviesFirstHeading';filters.id='moviesFirstFilters';
-  hero.after(headingBlock,filters,catalog);
-  const trading=document.getElementById('tradingPosters'),tradingSection=trading&&trading.closest('.trending-section'),earn=document.getElementById('earn');
-  if(tradingSection&&earn)main.insertBefore(tradingSection,earn);
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrangeMoviesFirst);
- else arrangeMoviesFirst();
-})();
+/* Home remains a discovery landing page; the full catalogue lives on Movies. */
 </script>
 
 <!-- CINEDUNIYA_REMOVE_REQUESTED_CATEGORIES -->
@@ -2037,11 +2025,7 @@ loadApprovedDatabaseMovies();
  host.innerHTML=tv.map((m,i)=>'<article class="trend-card"><div class="trend-poster" id="tvPoster'+i+'"><div class="trend-fallback"><span>📺</span><strong>'+m.title+'</strong><small>CINEDUNIYA · '+m.year+'</small></div></div><div class="trend-name">'+m.title+'</div><div class="trend-year">'+m.year+' · '+m.status+'</div></article>').join('');
  tv.forEach((m,i)=>findPoster({title:m.title,type:'TV'}).then(src=>{const box=document.getElementById('tvPoster'+i);if(!src||!box)return;const img=new Image();img.alt=m.title+' poster';img.onload=()=>{if(box.isConnected)box.replaceChildren(img);};img.src=src;}).catch(()=>{}));
  host.querySelectorAll('.trend-card').forEach((card,i)=>card.addEventListener('click',()=>{const input=document.getElementById('search');input.value=tv[i].title;input.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('catalog').scrollIntoView({behavior:'smooth'});}));
- const feature=document.createElement('div');feature.className='hero-feature-card';feature.innerHTML='<img id="heroFeaturePoster" alt="Featured title poster"><div class="hero-feature-copy"><strong id="heroFeatureTitle">Panchayat [Hindi]</strong><small id="heroFeatureMeta">TV · 2020 · Comedy</small></div><button class="hero-feature-play" id="heroFeaturePlay" aria-label="Search featured title">▶</button>';
- const hero=document.getElementById('heroBanner');if(hero)hero.appendChild(feature);
- findPoster({title:'Panchayat',type:'TV'}).then(src=>{const img=document.getElementById('heroFeaturePoster');if(src&&img){img.src=src;const hero=document.getElementById('heroBanner');if(hero)hero.style.backgroundImage='linear-gradient(0deg,#111216 0%,#11121655 22%,#08090b22 100%),linear-gradient(90deg,#090a0c55,transparent 80%),url('+JSON.stringify(src)+')';}}).catch(()=>{});
- document.getElementById('heroFeaturePlay')?.addEventListener('click',()=>{const input=document.getElementById('search');input.value='Panchayat';input.dispatchEvent(new Event('input',{bubbles:true}));document.getElementById('catalog').scrollIntoView({behavior:'smooth'});});
- const searchGo=document.getElementById('searchGo');if(searchGo)searchGo.addEventListener('click',()=>document.getElementById('search').dispatchEvent(new Event('input',{bubbles:true})));
+  const searchGo=document.getElementById('searchGo');if(searchGo)searchGo.addEventListener('click',()=>document.getElementById('search').dispatchEvent(new Event('input',{bubbles:true})));
  document.getElementById('search')?.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('search').dispatchEvent(new Event('input',{bubbles:true}));});
  document.querySelectorAll('.moviebox-tabs button').forEach((b)=>b.addEventListener('click',()=>{
   b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');

@@ -741,6 +741,15 @@ main{width:100%!important}
 @media(max-width:620px){#continueWatching{margin:12px 10px 20px;padding:13px}#continueWatching .cw-list{grid-template-columns:1fr}}
 </style>
 
+<style id="cineduniya-mobile-cleanup">
+/* Keep mobile home focused: hide optional extras only on small screens. */
+@media(max-width:700px){
+  #continueWatching,
+  #creatorChannel,
+  .moviebox-topbar .profile,
+  #channelNav{display:none!important}
+}
+</style>
 </head>
 <body>
 <header class="topbar moviebox-topbar"><a class="cd-wordmark" href="/" aria-label="CineDuniya home"><span class="cd-wordmark-icon">CD</span><span class="cd-wordmark-copy">CINE<span>DUNIYA</span><small>WORLD CINEMA, CURATED</small></span></a><div class="topsearch moviebox-search"><span>⌕</span><input id="search" placeholder="Search movies, TV shows, anime..." aria-label="Search movies and TV shows"><button id="searchGo" type="button">Search</button></div><div class="top-actions"><select id="languageSelect" aria-label="Language"><option value="en">EN</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select><a class="profile" href="/my.html" aria-label="Open your CineDuniya profile" title="My profile">J</a><button class="download-app" id="installApp" type="button">⬇ Install App</button><a href="/auth.html" class="account-link" style="display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:10px 13px;border:1px solid #d8b56a77;border-radius:9px;color:#f4d58d;text-decoration:none;font-weight:800;font-size:13px">Login</a></div><nav class="mainnav moviebox-nav" aria-label="Main navigation"><a class="page-link active" href="/" aria-current="page">Home</a><a class="page-link" href="/movies.html">Movies</a><a class="page-link" href="/tv.html">TV</a><a class="page-link" href="/downloads.html">Downloads</a><button type="button" data-filter="Cricket">Cricket</button><button type="button" data-filter="Anime">Anime</button><button type="button" data-filter="Watchlist">My List</button><button type="button" data-filter="Favourites">♥ Favourites</button><a class="page-link" href="/my.html">My</a><button type="button" id="channelNav">YouTube</button></nav></header>

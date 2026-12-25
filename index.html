@@ -2568,6 +2568,15 @@ dialog#player.cinema-player[open]>.cinema-recommend{
 #heroBanner .hero-copy{z-index:2!important}
 #heroBanner .hero-controls{z-index:3!important}
 </style>
+<style id="cineduniya-desktop-dock-visibility-fix">
+/* The old three-item quick dock is replaced by the five-item mobile nav. */
+#cineduniyaBottomDock{display:none!important}
+body{padding-bottom:0!important}
+@media(max-width:700px){
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+ #cineduniya-mobile-bottom-nav{display:grid!important}
+}
+</style>
 <style id="cineduniya-requested-section-cleanup-20261223">
 /* Remove discovery-only sections requested by the owner. */
 #familyPicks,#latestMovies,#englishMovies,#hindiSeries{display:none!important}

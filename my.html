@@ -41,14 +41,19 @@ if(!window.cdReady){info.textContent='Backend not configured. Your saved titles 
 else{try{const{data:{user}}=await cd.auth.getUser();if(user){const{data:p}=await cd.from('profiles').select('display_name,role').eq('id',user.id).maybeSingle();info.textContent=(p?.display_name||user.email)+' · '+(p?.role||'user');btn.hidden=false;btn.onclick=async()=>{await cd.auth.signOut();location.reload();};}else{info.textContent='You are browsing as a guest.';}}catch(e){info.textContent='Account status could not be loaded.';}}
 async function loadTitles(titles,ids,host,emptyText){
  host.replaceChildren();
- if(!window.cdReady){host.textContent='Connect to the catalogue to display saved movie details.';return;}
- let query=cd.from('movies').select('id,title,category,release_year,poster_url').eq('published',true).eq('rights_status','approved');
- if(titles.length)query=query.in('title',titles);
- else if(ids.length)query=query.in('id',ids);
- else{host.textContent=emptyText;return;}
- const{data,error}=await query.limit(100);
- if(error){host.textContent='Could not load saved titles. Please refresh.';return;}
- host.innerHTML=(data||[]).map(cdCard).join('')||emptyText;
+ if(!titles.length&&!ids.length){host.textContent=emptyText;return;}
+ let rows=[];
+ if(window.cdReady){
+  let query=cd.from('movies').select('id,title,category,release_year,poster_url').eq('published',true).eq('rights_status','approved');
+  if(titles.length)query=query.in('title',titles);
+  else query=query.in('id',ids);
+  const{data,error}=await query.limit(100);
+  if(error){host.textContent='Could not load saved titles. Please refresh.';return;}
+  rows=data||[];
+ }
+ const found=new Set(rows.map(x=>x.title));
+ const savedFallback=titles.filter(title=>!found.has(title)).map(title=>'<article class="movie"><div class="poster">🎬</div><div><b>'+window.cdEsc(title)+'</b><br><small>Saved on this device · Open Home to play</small></div></article>');
+ host.innerHTML=rows.map(cdCard).join('')+savedFallback.join('')||emptyText;
 }
 await Promise.all([
  loadTitles(watchTitles,watchIds,document.getElementById('watchlist'),'Your My List is empty. Add titles from Home.'),

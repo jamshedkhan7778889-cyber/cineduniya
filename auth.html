@@ -44,6 +44,11 @@ const recovery=document.querySelector('#recovery');
 function showRecovery(){recovery.hidden=false;['name','email','password'].forEach(id=>{document.querySelector('label[for="'+id+'"]').hidden=true;document.getElementById(id).hidden=true;});document.querySelector('#login').hidden=true;document.querySelector('#signup').hidden=true;document.querySelector('#reset').hidden=true;status.textContent='Choose a new password for your CineDuniya account.';}
 client?.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY')showRecovery();});
 if(location.hash.includes('type=recovery')) showRecovery();
+else if(client){
+  // Keep an existing Supabase session when visitors return to the login page.
+  const {data:{session},error}=await client.auth.getSession();
+  if(!error && session) location.replace('/dashboard.html');
+}
 document.querySelector('#save-password').addEventListener('click',async()=>{if(!client)return;const password=document.querySelector('#new-password').value;if(password.length<8){status.textContent='Use a password with at least 8 characters.';return;}status.textContent='Saving your new password…';const {error}=await client.auth.updateUser({password});if(error){status.textContent=error.message;return;}status.textContent='Password updated successfully. You can now log in.';recovery.hidden=true;['email','password'].forEach(id=>{document.querySelector('label[for="'+id+'"]').hidden=false;document.getElementById(id).hidden=false;});document.querySelector('#login').hidden=false;document.querySelector('#signup').hidden=false;document.querySelector('#reset').hidden=false;});
 function credentials(){const email=val('email'),password=document.getElementById('password').value;if(!email||!password){status.textContent='Please enter both email and password.';return null;}return {email,password};}
 document.querySelector('#login').addEventListener('click',async()=>{if(!client)return;const c=credentials();if(!c)return;status.textContent='Logging in…';const {error}=await client.auth.signInWithPassword(c);if(error){status.textContent=error.message;return;}status.textContent='Login successful. Opening dashboard…';location.href='/dashboard.html';});

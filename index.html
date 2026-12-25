@@ -565,8 +565,6 @@ main{width:100%!important}
 <style id="cineduniya-final-login-no-download-ui">
 /* One simple account entry point; hide every visible download control. */
 .top-actions .account-link{display:inline-flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important}
-#playerDownload,
-[data-download],
 [data-dock="downloads"]{display:none!important}
 @media(max-width:700px){
  .top-actions .account-link{display:inline-flex!important;font-size:12px!important;padding:8px 10px!important}
@@ -2507,7 +2505,7 @@ loadApprovedDatabaseMovies();
 /* Stable phone layout in portrait and landscape: same single Login entry point. */
 html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
 .top-actions .account-link{display:inline-flex!important;visibility:visible!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important}
-#installApp,#playerDownload,[data-download],[data-dock="downloads"]{display:none!important;visibility:hidden!important}
+#installApp,[data-dock="downloads"]{display:none!important;visibility:hidden!important}
 @media(max-width:700px){
  .topbar{display:grid!important;width:100%!important;max-width:100%!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"brand actions" "search search" "nav nav"!important;gap:8px!important;padding:8px 10px!important}
  .top-actions{grid-area:actions!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:nowrap!important;gap:4px!important;min-width:0!important}

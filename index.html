@@ -727,6 +727,18 @@ main{width:100%!important}
 }
 </style>
 
+/* Continue Watching: remembers playback progress on this device */
+#continueWatching{display:none;margin:18px clamp(16px,3vw,48px) 26px;padding:18px;border:1px solid #d8b56a55;border-radius:15px;background:linear-gradient(120deg,#17140d,#10100e)}
+#continueWatching h2{margin:0 0 13px;color:#f4d58d;font-size:21px}
+#continueWatching .cw-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:11px}
+#continueWatching .cw-card{padding:13px;border:1px solid #ffffff20;border-radius:11px;background:#ffffff08;min-width:0}
+#continueWatching .cw-title{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:850}
+#continueWatching .cw-meta{font-size:12px;color:#c5bda9;margin:5px 0 10px}
+#continueWatching .cw-track{height:5px;border-radius:8px;background:#ffffff20;overflow:hidden;margin-bottom:11px}
+#continueWatching .cw-track span{display:block;height:100%;background:linear-gradient(90deg,#b8893f,#f4d58d)}
+#continueWatching .cw-card button{width:100%;border:0;border-radius:8px;padding:9px;background:linear-gradient(110deg,#f4d58d,#b8893f);color:#171008;font-weight:900;cursor:pointer}
+@media(max-width:620px){#continueWatching{margin:12px 10px 20px;padding:13px}#continueWatching .cw-list{grid-template-columns:1fr}}
+
 </head>
 <body>
 <header class="topbar moviebox-topbar"><a class="cd-wordmark" href="/" aria-label="CineDuniya home"><span class="cd-wordmark-icon">CD</span><span class="cd-wordmark-copy">CINE<span>DUNIYA</span><small>WORLD CINEMA, CURATED</small></span></a><div class="topsearch moviebox-search"><span>⌕</span><input id="search" placeholder="Search movies, TV shows, anime..." aria-label="Search movies and TV shows"><button id="searchGo" type="button">Search</button></div><div class="top-actions"><select id="languageSelect" aria-label="Language"><option value="en">EN</option><option value="ur">اردو</option><option value="hi">हिन्दी</option><option value="ar">العربية</option></select><span class="profile">J</span><button class="download-app" id="installApp" type="button">⬇ Install App</button><a href="/auth.html" class="account-link" style="display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:10px 13px;border:1px solid #d8b56a77;border-radius:9px;color:#f4d58d;text-decoration:none;font-weight:800;font-size:13px">Login</a></div><nav class="mainnav moviebox-nav" aria-label="Main navigation"><a class="page-link active" href="/" aria-current="page">Home</a><a class="page-link" href="/movies.html">Movies</a><a class="page-link" href="/tv.html">TV</a><a class="page-link" href="/downloads.html">Downloads</a><button type="button" data-filter="Cricket">Cricket</button><button type="button" data-filter="Anime">Anime</button><a class="page-link" href="/my.html">My</a><button type="button" id="channelNav">YouTube</button></nav></header>
@@ -745,7 +757,7 @@ main{width:100%!important}
 </section>
 <main>
 <section class="hero-ott" id="heroBanner"><div class="hero-copy"><div class="hero-kicker">✦ THE WORLD, ON ONE SCREEN · CINEDUNIYA</div><h1 id="heroTitle">A World of Stories.<br>One Destination.</h1><p id="heroDesc">Discover unforgettable cinema, explore animation from every corner of the world, and build a collection that is yours.</p><button class="hero-cta" id="heroExplore">EXPLORE CINEDUNIYA <span>→</span></button><div class="hero-dots" id="heroDots"></div></div><div class="hero-controls"><button id="heroPrev" aria-label="Previous slide">‹</button><button id="heroNext" aria-label="Next slide">›</button></div></section>
-
+<section id="continueWatching" aria-label="Continue watching"><h2>Continue Watching</h2><div class="cw-list"></div></section>
 <div class="sectionhead"><h2 id="heading">Featured library</h2><span class="chip" id="availabilityCount">Checking playable titles…</span></div>
 <div class="filters"><button class="active" data-filter="All">All</button><button data-filter="Movie">Movies</button><button data-filter="Anime">Anime</button><label for="audioLanguage" style="align-self:center;color:#c9bfd9;font-size:13px">Audio language:</label><select id="audioLanguage" aria-label="Filter by audio language" style="background:#171629;border:1px solid #39334d;border-radius:999px;color:white;padding:9px 12px"><option value="All">All languages</option><option value="English">English</option><option value="Hindi">Hindi</option><option value="Urdu">Urdu</option><option value="Japanese">Japanese</option><option value="Arabic">Arabic</option><option value="Bengali">Bengali</option><option value="Tamil">Tamil</option><option value="Telugu">Telugu</option><option value="Malayalam">Malayalam</option><option value="Korean">Korean</option><option value="Chinese">Chinese</option><option value="Spanish">Spanish</option><option value="French">French</option><option value="German">German</option><option value="Italian">Italian</option><option value="Turkish">Turkish</option><option value="Persian">Persian</option><option value="Indonesian">Indonesian</option><option value="Thai">Thai</option><option value="Portuguese">Portuguese</option><option value="Russian">Russian</option><option value="Silent">Silent films</option></select><button id="resetFilters" type="button">Show all titles</button></div>
 
@@ -1654,6 +1666,28 @@ function loadCineDuniyaHls(){
  });
  return cineduniyaHlsLoader;
 }
+/* cineduniya-continue-watching-v1 */
+const CW_KEY='cineduniya_continue_watching_v1';
+function readContinueWatching(){try{const a=JSON.parse(localStorage.getItem(CW_KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+function saveContinueWatching(a){try{localStorage.setItem(CW_KEY,JSON.stringify(a.slice(0,20)))}catch(e){}}
+function drawContinueWatching(){
+ const section=document.querySelector('#continueWatching');if(!section)return;
+ const host=section.querySelector('.cw-list');
+ const list=readContinueWatching().filter(x=>x&&x.title&&Number(x.duration)>0&&Number(x.time)>8&&x.time<x.duration-12);
+ section.style.display=list.length?'block':'none';host.replaceChildren();
+ list.slice(0,8).forEach(entry=>{
+  const card=document.createElement('article');card.className='cw-card';
+  const title=document.createElement('strong');title.className='cw-title';title.textContent=entry.title;
+  const percent=Math.max(1,Math.min(99,Math.round(entry.time/entry.duration*100)));
+  const meta=document.createElement('div');meta.className='cw-meta';meta.textContent=percent+'% watched · '+Math.floor(entry.time/60)+' min watched';
+  const track=document.createElement('div');track.className='cw-track';const fill=document.createElement('span');fill.style.width=percent+'%';track.append(fill);
+  const btn=document.createElement('button');btn.type='button';btn.textContent='▶ Continue watching';
+  btn.addEventListener('click',()=>{const item=items.find(x=>x.title===entry.title&&isDirectVideo(x));if(item)play(item);else meta.textContent='This title is not currently playable.'});
+  card.append(title,meta,track,btn);host.append(card);
+ });
+}
+drawContinueWatching();
+
 function play(x){
  const player=document.querySelector('#player');
  const title=x.title||'Now playing';
@@ -1687,6 +1721,18 @@ function play(x){
     }).catch(()=>{const msg=document.createElement('div');msg.className='cinema-error';msg.textContent='Streaming player could not load. Please try again later.';screen.append(msg);});
    }
   }else{v.src=x.url;}
+
+  const resumeEntry=readContinueWatching().find(entry=>entry.title===title);
+  if(resumeEntry&&Number(resumeEntry.time)>8&&Number(resumeEntry.time)<Number(resumeEntry.duration)-12){v.addEventListener('loadedmetadata',()=>{try{v.currentTime=resumeEntry.time}catch(e){}},{once:true})}
+  let lastSavedAt=0;
+  v.addEventListener('timeupdate',()=>{
+   if(!Number.isFinite(v.duration)||v.duration<=0||v.currentTime<8)return;
+   const now=Date.now();if(now-lastSavedAt<5000)return;lastSavedAt=now;
+   const list=readContinueWatching().filter(entry=>entry.title!==title);
+   list.unshift({title,time:v.currentTime,duration:v.duration,updatedAt:now});
+   saveContinueWatching(list);drawContinueWatching();
+  });
+  v.addEventListener('ended',()=>{saveContinueWatching(readContinueWatching().filter(entry=>entry.title!==title));drawContinueWatching()});
   const logo=document.createElement('div');logo.className='player-logo';logo.innerHTML='Cine<span>Duniya</span> 🎬';logo.style.pointerEvents='none';logo.style.zIndex='2';screen.append(logo);
  }else{
   screen.innerHTML='<div class="cinema-unavailable"><div class="cinema-unavailable-icon">▶</div><h2>Video not available yet</h2><p>Is movie ka authorized playable video source abhi CineDuniya mein add nahi hua. Jab valid source available hoga, yahin built-in player mein chalega.</p></div>';

@@ -8,12 +8,47 @@ const u=window.CINEDUNIYA_SUPABASE_URL,k=window.CINEDUNIYA_SUPABASE_ANON_KEY;
 window.cdReady=!!u&&!!k;window.cd=window.cdReady?createClient(u,k):null;
 window.cdEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 window.cdCard=m=>'<a class="movie" href="/movie-details.html?id='+encodeURIComponent(m.id)+'">'+(m.poster_url?'<img src="'+window.cdEsc(m.poster_url)+'" alt="">':'<div class="poster">🎬</div>')+'<div><b>'+window.cdEsc(m.title)+'</b><br><small>'+window.cdEsc(m.category)+' · '+window.cdEsc(m.release_year||'')+'</small></div></a>';
-</script></head><body>
+</script><style id="my-page-mobile-tabs">
+main{padding:24px 16px 100px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tabs .tab{background:#17140e;border:1px solid #d8b56a55;color:#f4d58d;border-radius:10px;padding:11px 18px}
+.tabs .tab.active{background:linear-gradient(120deg,#f4d58d,#b8893f);color:#171008}
+.account-entry{display:inline-block;padding:9px 14px;border:1px solid #d8b56a77;border-radius:9px;text-decoration:none;color:#f4d58d}
+[hidden]{display:none!important}
+@media(max-width:620px){header nav{width:100%;overflow-x:auto;flex-wrap:nowrap}header nav a{flex:0 0 auto}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.panel{padding:14px}}
+</style>
+</head><body>
 <header><a class="brand" href="/">Cine<span>Duniya</span></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/movies.html">Movies</a><a href="/tv.html">TV</a><a href="/downloads.html">Downloads</a><a href="/my.html" aria-current="page">My</a></nav></header>
-<main><h1>My</h1><section class="panel"><div id="profile">Checking sign-in…</div><button id="signout" hidden>Sign out</button><p><a href="/auth.html">Login</a></p></section><h2>My Watchlist</h2><div id="saved" class="grid"></div><p class="muted">Your watchlist is stored on this device only. Clearing browser data may remove it.</p></main>
+<main><h1>My CineDuniya</h1><section class="panel"><div id="profile">Checking sign-in…</div><button id="signout" hidden>Sign out</button><p><a class="account-entry" href="/auth.html">Login / Create account</a></p></section><section class="panel"><div class="tabs" role="tablist" aria-label="Your saved movies"><button type="button" class="tab active" data-tab="watchlist" aria-selected="true">My List</button><button type="button" class="tab" data-tab="favourites" aria-selected="false">♥ Favourites</button></div><p id="listHelp" class="muted">Movies and shows you add to My List appear here.</p><div id="watchlist" class="grid"></div><div id="favourites" class="grid" hidden></div></section><p class="muted">Your saved lists are stored on this device. Sign in on another device to use your account there; saved lists currently do not sync between devices.</p></main>
 <script type="module">
-const info=document.getElementById('profile'),btn=document.getElementById('signout'),saved=document.getElementById('saved');
-const ids=JSON.parse(localStorage.getItem('cineduniya-watchlist')||'[]');
-if(!window.cdReady){info.textContent='Backend not configured.';}else{const{data:{user}}=await cd.auth.getUser();if(user){const{data:p}=await cd.from('profiles').select('display_name,role').eq('id',user.id).maybeSingle();info.textContent=(p?.display_name||user.email)+' · '+(p?.role||'user');btn.hidden=false;btn.onclick=async()=>{await cd.auth.signOut();location.reload();};}else{info.textContent='You are browsing as a guest.';}}
-if(ids.length&&window.cdReady){const{data}=await cd.from('movies').select('id,title,category,release_year,poster_url').in('id',ids).eq('published',true).eq('rights_status','approved');saved.innerHTML=(data||[]).map(cdCard).join('');}
+const info=document.getElementById('profile'),btn=document.getElementById('signout');
+const savedData=(()=>{try{return JSON.parse(localStorage.getItem('cineduniya_user_library_v1')||'{}')}catch(e){return {}}})();
+const watchTitles=Array.isArray(savedData.watchlist)?savedData.watchlist:[];
+const favTitles=Array.isArray(savedData.favourites)?savedData.favourites:[];
+const legacy=(()=>{try{return JSON.parse(localStorage.getItem('cineduniya-watchlist')||'[]')}catch(e){return []}})();
+const watchIds=Array.isArray(legacy)?legacy.filter(x=>typeof x==='string'):[];
+if(!window.cdReady){info.textContent='Backend not configured. Your saved titles are still stored on this device.';}
+else{try{const{data:{user}}=await cd.auth.getUser();if(user){const{data:p}=await cd.from('profiles').select('display_name,role').eq('id',user.id).maybeSingle();info.textContent=(p?.display_name||user.email)+' · '+(p?.role||'user');btn.hidden=false;btn.onclick=async()=>{await cd.auth.signOut();location.reload();};}else{info.textContent='You are browsing as a guest.';}}catch(e){info.textContent='Account status could not be loaded.';}}
+async function loadTitles(titles,ids,host,emptyText){
+ host.replaceChildren();
+ if(!window.cdReady){host.textContent='Connect to the catalogue to display saved movie details.';return;}
+ let query=cd.from('movies').select('id,title,category,release_year,poster_url').eq('published',true).eq('rights_status','approved');
+ if(titles.length)query=query.in('title',titles);
+ else if(ids.length)query=query.in('id',ids);
+ else{host.textContent=emptyText;return;}
+ const{data,error}=await query.limit(100);
+ if(error){host.textContent='Could not load saved titles. Please refresh.';return;}
+ host.innerHTML=(data||[]).map(cdCard).join('')||emptyText;
+}
+await Promise.all([
+ loadTitles(watchTitles,watchIds,document.getElementById('watchlist'),'Your My List is empty. Add titles from Home.'),
+ loadTitles(favTitles,[],document.getElementById('favourites'),'No favourites saved yet. Tap Favourite on a title.')
+]);
+document.querySelectorAll('[data-tab]').forEach(tab=>tab.addEventListener('click',()=>{
+ const key=tab.dataset.tab;
+ document.querySelectorAll('[data-tab]').forEach(x=>{const active=x===tab;x.classList.toggle('active',active);x.setAttribute('aria-selected',String(active));});
+ document.getElementById('watchlist').hidden=key!=='watchlist';
+ document.getElementById('favourites').hidden=key!=='favourites';
+ document.getElementById('listHelp').textContent=key==='watchlist'?'Movies and shows you add to My List appear here.':'Your favorite movies and shows appear here.';
+}));
 </script></body></html>

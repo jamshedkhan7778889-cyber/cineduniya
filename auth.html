@@ -23,6 +23,10 @@ a{color:#e7c77c}
 <button id="login" type="button">Login</button>
 <button id="signup" class="secondary" type="button">Create account</button>
 <button id="reset" class="secondary" type="button">Forgot password?</button>
+<section id="recovery" hidden>
+<label for="new-password">New password</label><input id="new-password" type="password" autocomplete="new-password" placeholder="Enter a new password" minlength="8">
+<button id="save-password" type="button">Save new password</button>
+</section>
 <div class="status" id="status" role="status"></div>
 <p><a href="/partner.html">Apply to become a CineDuniya Partner</a></p>
 <p><a href="/">Back to CineDuniya</a></p>
@@ -36,6 +40,11 @@ const configured=url && key && !url.includes('YOUR-PROJECT') && !key.includes('Y
 const client=configured?createClient(url,key):null;
 if(!client) status.textContent='Backend not connected. Please check the Supabase URL and publishable key.';
 const val=id=>document.getElementById(id).value.trim();
+const recovery=document.querySelector('#recovery');
+function showRecovery(){recovery.hidden=false;document.querySelector('#name').parentElement.hidden=true;document.querySelector('#email').parentElement.hidden=true;document.querySelector('#password').parentElement.hidden=true;document.querySelector('#login').hidden=true;document.querySelector('#signup').hidden=true;document.querySelector('#reset').hidden=true;status.textContent='Choose a new password for your CineDuniya account.';}
+client?.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY')showRecovery();});
+if(location.hash.includes('type=recovery')) showRecovery();
+document.querySelector('#save-password').addEventListener('click',async()=>{if(!client)return;const password=document.querySelector('#new-password').value;if(password.length<8){status.textContent='Use a password with at least 8 characters.';return;}status.textContent='Saving your new password…';const {error}=await client.auth.updateUser({password});if(error){status.textContent=error.message;return;}status.textContent='Password updated successfully. You can now log in.';recovery.hidden=true;document.querySelector('#email').parentElement.hidden=false;document.querySelector('#password').parentElement.hidden=false;document.querySelector('#login').hidden=false;document.querySelector('#signup').hidden=false;document.querySelector('#reset').hidden=false;});
 function credentials(){const email=val('email'),password=document.getElementById('password').value;if(!email||!password){status.textContent='Please enter both email and password.';return null;}return {email,password};}
 document.querySelector('#login').addEventListener('click',async()=>{if(!client)return;const c=credentials();if(!c)return;status.textContent='Logging in…';const {error}=await client.auth.signInWithPassword(c);if(error){status.textContent=error.message;return;}status.textContent='Login successful. Opening dashboard…';location.href='/dashboard.html';});
 document.querySelector('#signup').addEventListener('click',async()=>{if(!client)return;const c=credentials();if(!c)return;status.textContent='Creating account…';const {error}=await client.auth.signUp({ ...c, options:{data:{display_name:val('name')}, emailRedirectTo:location.origin+'/auth.html'} });if(error){status.textContent=error.message;return;}status.textContent='Account created. Check your inbox and Spam folder. Open the confirmation email and use its button once. If the link fails, wait before requesting another email. After confirmation, return here and log in.';});

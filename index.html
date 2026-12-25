@@ -1520,6 +1520,25 @@ document.querySelector('#heroPrev').onclick=()=>setHero(heroIndex-1);
 document.querySelector('#heroNext').onclick=()=>setHero(heroIndex+1);
 setHero(0);
 
+// Accessible hero carousel: auto-advance, but pause while the visitor interacts
+// or when the browser tab is hidden. Respect reduced-motion preferences.
+(function(){
+ const banner=document.getElementById('heroBanner');
+ if(!banner||heroSlides.length<2||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ let timer=null;
+ const stop=()=>{if(timer){clearInterval(timer);timer=null;}};
+ const start=()=>{stop();if(!document.hidden)timer=setInterval(()=>setHero(heroIndex+1),6500);};
+ banner.addEventListener('mouseenter',stop);
+ banner.addEventListener('mouseleave',start);
+ banner.addEventListener('focusin',stop);
+ banner.addEventListener('focusout',event=>{if(!banner.contains(event.relatedTarget))start();});
+ document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+ document.getElementById('heroPrev')?.addEventListener('click',start);
+ document.getElementById('heroNext')?.addEventListener('click',start);
+ banner.querySelector('#heroDots')?.addEventListener('click',start);
+ start();
+})();
+
 function renderIndianMovies(){const host=document.querySelector('#indianMovieCards');if(!host)return;const playable=indianMovies.filter(isDirectVideo);if(!playable.length){host.innerHTML='<p style="color:#aaa;grid-column:1/-1">Indian movies with authorized direct video files will appear here. YouTube links are not used in CineDuniya.</p>';return;}host.innerHTML=playable.map((m)=>'<article class="trend-card"><div class="trend-poster"><div class="trend-fallback"><span>🇮🇳</span><strong>'+safeTitle(m.title)+'</strong><small>'+m.year+' · '+safeTitle(m.audioLanguage)+'</small></div></div><div class="trend-name">'+safeTitle(m.title)+'</div><div class="trend-year">'+m.year+' · '+safeTitle(m.audioLanguage)+'</div><button class="primary" type="button" style="margin-top:8px;width:100%">▶ Play inside CineDuniya</button></article>').join('');host.querySelectorAll('.trend-card').forEach((card,i)=>card.querySelector('button').addEventListener('click',()=>play(playable[i])));}
 function renderTrading(){const host=document.querySelector('#tradingPosters');if(!host)return;host.innerHTML=tradingMovies.map((m,i)=>'<article class="trend-card"><div class="trend-poster">'+(m.poster?'<img src="'+m.poster+'" alt="'+safeTitle(m.title)+' poster" loading="lazy">':'<div class="trend-fallback"><span>📈</span><strong>'+safeTitle(m.title)+'</strong><small>CINEDUNIYA · '+m.year+'</small></div>')+'</div><div class="trend-name">'+safeTitle(m.title)+'</div><div class="trend-year">'+m.year+' · '+m.audioLanguage+'</div></article>').join('');host.querySelectorAll('.trend-card').forEach((card,i)=>card.addEventListener('click',()=>{search.value=tradingMovies[i].title;filter='All';render();document.querySelector('#catalog').scrollIntoView({behavior:'smooth'});}));}
 function renderTrending(){const host=document.querySelector('#trendingPosters');if(!host)return;host.innerHTML=trendingMovies.map((m,i)=>'<article class="trend-card"><div class="trend-poster" id="trendPoster'+i+'"><div class="trend-fallback"><span>🎬</span><strong>'+safeTitle(m.title)+'</strong><small>CINEDUNIYA · '+m.year+'</small></div></div><div class="trend-name">'+safeTitle(m.title)+'</div><div class="trend-year">'+m.year+' · '+m.status+'</div></article>').join('');host.querySelectorAll('.trend-card').forEach((card,i)=>card.addEventListener('click',()=>{search.value=trendingMovies[i].title;filter='All';render();document.querySelector('#catalog').scrollIntoView({behavior:'smooth'});}));trendingMovies.forEach((m,i)=>findPoster({title:m.title,type:'Movie'}).then(src=>{const box=document.querySelector('#trendPoster'+i);if(!src||!box)return;const img=new Image();img.alt=m.title+' poster';img.onload=()=>{if(box.isConnected)box.replaceChildren(img);};img.onerror=()=>{};img.src=src;}).catch(()=>{}));}
